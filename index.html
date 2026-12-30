@@ -250,6 +250,7 @@ function renderNext(now){
     '<div class="nx-start">' + p.weekday + ' ' + fmtTime(s) + ' 開打</div>' +
     '<div class="nx-title">' + esc(nx.title) + '</div>' +
     (locLine ? '<div class="nx-loc">📍 ' + esc(locLine) + '</div>' : '') +
+    (nx.prizes ? '<div class="nx-loc">🏆 獎品：' + esc(nx.prizes) + '</div>' : '') +
     (chips ? '<div class="nx-chips">' + chips + '</div>' : '') +
     '<div class="nx-actions">' + acts + '</div>' +
     (nx.sourceUrl ? '<div class="nx-src"><a href="' + esc(nx.sourceUrl) + '" target="_blank" rel="noopener">來源：' + esc(srcLabel) + '</a></div>' : '<div class="nx-src">來源：' + esc(srcLabel) + '</div>') +
@@ -267,6 +268,7 @@ function cardHTML(e, now){
   if (e.format) rows += '<div class="row"><span class="k"><i>⚔</i>賽制</span><span class="v">' + esc(e.format) + '</span></div>';
   if (e.capacity) rows += '<div class="row"><span class="k"><i>👥</i>人數上限</span><span class="v">' + esc(e.capacity) + ' 人</span></div>';
   if (e.fee) rows += '<div class="row"><span class="k"><i>🎫</i>報名費</span><span class="v">' + esc(e.fee) + '</span></div>';
+  if (e.prizes) rows += '<div class="row"><span class="k"><i>🏆</i>獎品</span><span class="v">' + esc(e.prizes) + '</span></div>';
   if (e.registration) rows += '<div class="row"><span class="k"><i>📋</i>報名方式</span><span class="v">' + esc(e.registration) + '</span></div>';
   if (e.notes) rows += '<div class="row"><span class="k"><i>📝</i>備註</span><span class="v notes-v">' + esc(e.notes) + '</span></div>';
   const srcLabel = SOURCE_LABELS[e.source] || e.source || "";
