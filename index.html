@@ -319,7 +319,9 @@ function buildFilters(){
     {label:"G1", value:"G1"},
     {label:"店家自辦", value:"自辦賽"}
   ];
-  const cities = ["全部","嘉義市","嘉義縣"];
+  const cityOrder = ["嘉義市","嘉義縣"];
+  EVENTS.forEach(e => { if (e.city && !cityOrder.includes(e.city)) cityOrder.push(e.city); });
+  const cities = ["全部"].concat(cityOrder);
   const g = document.getElementById("gradeFilters");
   g.innerHTML = "";
   grades.forEach(o => {
