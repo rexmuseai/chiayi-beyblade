@@ -53,7 +53,7 @@ if ('serviceWorker' in navigator) {
   .feed-top{display:flex; align-items:center; gap:9px; flex-wrap:nowrap;}
   .feed-title{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:clamp(16px,4.8vw,20px); color:#fff; white-space:nowrap;}
   .feed-title i{color:var(--gold); font-style:normal;}
-  .feed-status{font-weight:700; font-size:13.5px; color:#9aa7b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+  .feed-status{margin-top:7px; font-weight:700; font-size:13px; color:#9aa7b8; line-height:1.45;}
   .feed-status b{color:var(--lime); font-family:Archivo,sans-serif; font-size:1.15em;}
   .feed-status .dim{color:#5f6d7d;}
   .feed-marquee{margin-top:10px; overflow:hidden; background:var(--dark2); padding:9px 0; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%); -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);}
@@ -496,8 +496,8 @@ function renderBattles(d){
   sec.innerHTML =
     '<div class="feed-hazard"></div><div class="feed-body">' +
     '<div class="feed-top"><span class="feed-title"><i>⚡</i> 約戰快訊</span>' +
-    '<span class="feed-status">' + status + '</span>' +
     '<a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">去約戰 →</a></div>' +
+    '<div class="feed-status">' + status + '</div>' +
     (n > 0 ? rows : '') +
     '</div>';
   sec.style.display = "";
