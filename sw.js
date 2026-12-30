@@ -1,4 +1,4 @@
-const CACHE = 'beyblade-v2';
+const CACHE = 'beyblade-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   // 賽事資料永遠抓最新，不用快取
-  if (url.pathname.endsWith('events.json')) {
+  if (url.pathname.endsWith('events.json') || url.pathname.endsWith('battles.json')) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }));
     return;
   }
