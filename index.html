@@ -165,7 +165,12 @@ if ('serviceWorker' in navigator) {
     <div class="head-bar"><span class="hb-author"><span class="pen">✎</span>作者 <b>瑞克</b></span><a class="hb-trade" href="https://tinyurl.com/beyblade-trade">⇄ 交易區（會員登入）→</a></div>
   </header>
 
-  <section class="feed" id="battleFeed" style="display:none"></section>
+  <section class="feed">
+  <div class="feed-hazard"></div><div class="feed-body">
+    <div class="feed-top"><span class="feed-title"><span class="dot"></span><i>⚡</i> 約戰快訊</span><a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">去約戰 →</a></div>
+    <div class="feed-status">交易區約戰區開打中：即時遭遇戰・預約約戰，點進去看現在有誰在徵對手</div>
+  </div>
+</section>
 
   <div class="stats" id="stats"></div>
 
@@ -510,10 +515,8 @@ function loadBattles(){
     .catch(() => {});
 }
 loadEvents();
-loadBattles();
 setInterval(loadEvents, 60000);
-setInterval(loadBattles, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadEvents(); loadBattles(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadEvents(); } });
 </script>
 </body>
 </html>
