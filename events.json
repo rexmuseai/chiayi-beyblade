@@ -1,27 +1,5 @@
 [
  {
-  "address": "嘉義市西區文化路17-20號",
-  "bracketUrl": null,
-  "capacity": 48,
-  "city": "嘉義市",
-  "district": "西區",
-  "endsAt": null,
-  "fee": "100 元",
-  "format": null,
-  "grade": "自辦賽",
-  "id": 20,
-  "notes": "來源：瑞克轉貼（LINE 社群），公告日期 2026-12-30；原始出處以公告內文為準。地點由瑞克補充：POPO收藏格子舖（嘉義市西區文化路17-20號）。16 人即開賽、48 人為上限。報到時間 18:30、報到截止 18:50、開賽時間 19:00。 報到 18:30、開賽 19:00。 格子popo 12/30 第一場：報到 18:30、截止 18:50、開賽 19:00。16 人即開賽、48 人上限。 來源：嘉義戰鬥陀螺約戰群，公告日期 2026-12-30。格子popo 12/30（禮拜三）第一場：報名費用$100，16人即開賽、48人為上限。",
-  "prizes": "冠軍獎品：UX-00 藍武神（依人數新增二、三名獎品）",
-  "registerUrl": null,
-  "registration": "線上報名接龍（報到 18:30，報到截止 18:50）",
-  "source": "other",
-  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
-  "startsAt": "2026-12-30T19:00:00+08:00",
-  "startsLabel": "報到 18:30，開賽 19:00",
-  "title": "戰鬥陀螺雙場賽事（第一場）",
-  "venue": "POPO收藏格子舖"
- },
- {
   "address": null,
   "bracketUrl": null,
   "capacity": null,
