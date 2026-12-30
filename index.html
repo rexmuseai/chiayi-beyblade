@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嘉義戰鬥陀螺賽事｜Beyblade X · Chiayi Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,700;1,900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#141922; --panel2:#1a212e; --line:#2a3342;
+    --text:#eef2f7; --muted:#9aa7b8; --lime:#b6f09c; --neon:#a3e635;
+    --gold:#f5c542; --cyan:#22d3ee; --green:#4ade80; --pink:#f472b6;
+    --red:#f87171;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--bg); color:var(--text); font-family:"Noto Sans TC",system-ui,sans-serif; min-height:100vh;}
+  .hazard{height:14px; background:repeating-linear-gradient(45deg,#d9f99d 0 18px,#111 18px 36px);}
+  .wrap{max-width:1080px; margin:0 auto; padding:20px 16px 40px;}
+  header{padding:10px 0 4px;}
+  .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; letter-spacing:.14em; color:var(--neon); font-size:clamp(11px,3.2vw,14px); white-space:nowrap; overflow:hidden;}
+  h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:clamp(30px,9vw,64px); line-height:1.05; white-space:nowrap; overflow:hidden;}
+  h1 .accent{color:var(--neon);}
+  .sub{color:var(--muted); margin-top:8px; font-size:clamp(13px,3.6vw,16px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .author-badge{display:inline-block; margin-top:12px; background:linear-gradient(90deg,#f5c542,#f59e0b); color:#1a1207; font-weight:900; font-size:clamp(12px,3.4vw,15px); padding:7px 14px; white-space:nowrap; clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
+  .trade-btn{display:block; margin-top:14px; text-align:center; background:var(--panel2); border:1px solid var(--neon); color:var(--neon); font-weight:900; text-decoration:none; padding:12px 10px; font-size:clamp(14px,4vw,17px); white-space:nowrap; overflow:hidden; clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);}
+  .trade-btn:active{background:#243014;}
+  .stats{display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 4px;}
+  .pill{background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:13px; color:var(--muted); white-space:nowrap;}
+  .pill b{color:var(--text);}
+  /* NEXT BATTLE */
+  .next-card{margin-top:16px; background:linear-gradient(135deg,#171e2a,#0f141d); border:1px solid var(--neon); padding:20px 18px; clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); position:relative; overflow:hidden;}
+  .next-label{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.12em; color:var(--neon); font-size:clamp(13px,3.6vw,17px); white-space:nowrap;}
+  .next-title{font-weight:900; font-size:clamp(21px,6vw,34px); margin-top:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .next-meta{color:var(--muted); margin-top:6px; font-size:clamp(13px,3.8vw,16px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .countdown{font-family:Archivo,sans-serif; font-weight:900; font-size:clamp(34px,11vw,64px); color:#fff; margin-top:10px; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .countdown small{font-size:.38em; color:var(--muted); font-weight:700;}
+  .ring{position:absolute; right:-34px; top:-34px; width:150px; height:150px; border:10px solid rgba(163,230,53,.16); border-top-color:rgba(163,230,53,.55); border-radius:50%; animation:spin 7s linear infinite; pointer-events:none;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .next-actions{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;}
+  /* filters */
+  .filters{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+  .frow{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .flabel{color:var(--muted); font-size:13px; font-weight:700; white-space:nowrap;}
+  .fbtn{background:var(--panel); color:var(--text); border:1px solid var(--line); padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+  .fbtn.on{background:var(--neon); color:#101604; border-color:var(--neon);}
+  /* cards */
+  .list{margin-top:18px; display:grid; grid-template-columns:1fr; gap:14px;}
+  @media(min-width:760px){.list{grid-template-columns:1fr 1fr;}}
+  .card{background:var(--panel); border:1px solid var(--line); padding:16px; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+  .card-top{display:flex; align-items:center; gap:8px;}
+  .badge{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; font-size:12px; padding:4px 10px; color:#10131a; white-space:nowrap; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
+  .b-G1{background:var(--gold);} .b-G2{background:var(--cyan);} .b-G3{background:var(--green);} .b-custom{background:var(--pink);}
+  .live-badge{background:var(--red); color:#fff; font-weight:900; font-size:12px; padding:4px 10px; white-space:nowrap; animation:blink 1.2s steps(2) infinite; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
+  @keyframes blink{50%{opacity:.55;}}
+  .card-date{margin-left:auto; color:var(--muted); font-size:13px; font-weight:700; white-space:nowrap;}
+  .card-title{font-weight:900; font-size:clamp(17px,4.8vw,20px); margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rows{margin-top:10px; display:flex; flex-direction:column; gap:5px; font-size:14px;}
+  .row{display:flex; gap:8px;}
+  .row .k{color:var(--muted); flex:0 0 64px; white-space:nowrap;}
+  .row .v{color:var(--text); word-break:break-word;}
+  .notes{margin-top:10px; color:var(--muted); font-size:13px; line-height:1.55; background:var(--panel2); border:1px solid var(--line); padding:9px 11px;}
+  .card-actions{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;}
+  .abtn{display:inline-block; text-decoration:none; font-weight:900; font-size:14px; padding:9px 14px; white-space:nowrap; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+  .abtn-reg{background:var(--neon); color:#101604;}
+  .abtn-bracket{background:#bef264; color:#101604; border:2px solid #fff3;}
+  .abtn-src{background:transparent; color:var(--muted); border:1px solid var(--line);}
+  .src-line{margin-top:10px; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .empty{margin-top:24px; text-align:center; color:var(--muted); padding:34px 10px; border:1px dashed var(--line); font-size:15px;}
+  footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px; line-height:1.7;}
+  .err{color:var(--red); text-align:center; margin-top:24px; font-weight:700;}
+</style>
+</head>
+<body>
+<div class="hazard"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker">BEYBLADE X · CHIAYI ARENA</div>
+    <h1>嘉義戰鬥陀螺<span class="accent">賽事</span></h1>
+    <div class="sub">嘉義縣市 BEYBLADE X 賽事總整理｜官方 G 賽與店家自辦賽</div>
+    <div><span class="author-badge">作者 瑞克（嘉義戰鬥陀螺約戰群）</span></div>
+    <a class="trade-btn" href="https://muse.ai/s/jia-yi-tuo-luo-jiao-yi-qu-ip6xxxt7x0xo1z6/ZafOXgmjg8M3XIaOPJd6Tcm8SMXlYK1y4zWB9T3n24Q">嘉義陀螺交易區（會員專用）→</a>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="next-card" id="nextCard">
+    <div class="ring"></div>
+    <div class="next-label">⚡ NEXT BATTLE</div>
+    <div class="next-title" id="nextTitle">載入中…</div>
+    <div class="next-meta" id="nextMeta"></div>
+    <div class="countdown" id="countdown"></div>
+    <div class="next-actions" id="nextActions"></div>
+  </section>
+
+  <div class="filters">
+    <div class="frow" id="gradeFilters"><span class="flabel">類型</span></div>
+    <div class="frow" id="cityFilters"><span class="flabel">縣市</span></div>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="emptyBox" style="display:none">目前沒有符合條件的場次</div>
+  <div class="err" id="errBox" style="display:none">賽事資料載入失敗，請稍後再試。</div>
+
+  <footer>
+    本專案由 瑞克（嘉義戰鬥陀螺約戰群）製作與維護<br>
+    資料來源：各主辦單位公開公告，實際賽事資訊以主辦單位最新公告為準。
+  </footer>
+</div>
+
+<script>
+const TRADE_URL = "https://muse.ai/s/jia-yi-tuo-luo-jiao-yi-qu-ip6xxxt7x0xo1z6/ZafOXgmjg8M3XIaOPJd6Tcm8SMXlYK1y4zWB9T3n24Q";
+const CONT_LABEL = "第一場結束後接著開賽";
+let EVENTS = [];
+let gradeFilter = "全部";
+let cityFilter = "全部";
+
+const SOURCE_LABELS = {
+  beybladeai: "beybladeai",
+  beybladehub: "beybladehub",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  other: "LINE 群組",
+  rick: "作者瑞克（嘉義戰鬥陀螺約戰群）"
+};
+function gradeCat(g){ return (g === "店家自辦" || g === "自辦賽") ? "自辦賽" : g; }
+function badgeClass(g){ const c = gradeCat(g); return c === "G1" ? "b-G1" : c === "G2" ? "b-G2" : c === "G3" ? "b-G3" : "b-custom"; }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function taipeiDateKey(d){
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+}
+function fmtDate(d){
+  const wd = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",weekday:"short"}).format(d);
+  const md = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric"}).format(d);
+  const y = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric"}).format(d);
+  return y + " " + md + "（" + wd.replace("週","") + "）";
+}
+function fmtTime(d){
+  return new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+}
+function isContinuation(e){ return e.startsLabel === CONT_LABEL; }
+function isLive(e, now){
+  const s = new Date(e.startsAt);
+  if (isContinuation(e)) return false;
+  if (s > now) return false;
+  if (e.endsAt) return now <= new Date(e.endsAt);
+  return taipeiDateKey(s) === taipeiDateKey(now);
+}
+function isVisible(e, now){
+  const s = new Date(e.startsAt);
+  if (isLive(e, now)) return true;
+  if (isContinuation(e)) return taipeiDateKey(s) >= taipeiDateKey(now);
+  return s > now || taipeiDateKey(s) === taipeiDateKey(now) && s > now;
+}
+function sortedEvents(now){
+  return EVENTS.filter(e => isVisible(e, now)).slice().sort((a,b) => new Date(a.startsAt) - new Date(b.startsAt));
+}
+function nextBattle(now){
+  return EVENTS.filter(e => !isContinuation(e) && new Date(e.startsAt) > now)
+    .sort((a,b) => new Date(a.startsAt) - new Date(b.startsAt))[0] || null;
+}
+
+function renderStats(now){
+  const vis = sortedEvents(now);
+  const g3 = vis.filter(e => gradeCat(e.grade) === "G3").length;
+  const custom = vis.filter(e => gradeCat(e.grade) === "自辦賽").length;
+  document.getElementById("stats").innerHTML =
+    '<span class="pill"> upcoming <b>' + vis.length + '</b> 場</span>' +
+    '<span class="pill">G3 官方賽 <b>' + g3 + '</b> 場</span>' +
+    '<span class="pill">自辦賽 <b>' + custom + '</b> 場</span>';
+}
+
+function renderNext(now){
+  const nx = nextBattle(now);
+  const titleEl = document.getElementById("nextTitle");
+  const metaEl = document.getElementById("nextMeta");
+  const cdEl = document.getElementById("countdown");
+  const actEl = document.getElementById("nextActions");
+  if (!nx){
+    titleEl.textContent = "目前沒有即將開始的比賽";
+    metaEl.textContent = "";
+    cdEl.textContent = "";
+    actEl.innerHTML = "";
+    return;
+  }
+  const s = new Date(nx.startsAt);
+  titleEl.textContent = nx.title;
+  metaEl.textContent = fmtDate(s) + " " + fmtTime(s) + "｜" + (nx.venue || "") + (nx.district ? "（" + nx.district + "）" : "");
+  const diff = Math.max(0, s - now);
+  const dd = Math.floor(diff / 86400000);
+  const hh = Math.floor(diff % 86400000 / 3600000);
+  const mm = Math.floor(diff % 3600000 / 60000);
+  const ss = Math.floor(diff % 60000 / 1000);
+  cdEl.innerHTML = (dd > 0 ? dd + "<small> 天 </small>" : "") +
+    String(hh).padStart(2,"0") + "<small> 時 </small>" +
+    String(mm).padStart(2,"0") + "<small> 分 </small>" +
+    String(ss).padStart(2,"0") + "<small> 秒</small>";
+  let acts = "";
+  if (nx.registerUrl) acts += '<a class="abtn abtn-reg" href="' + esc(nx.registerUrl) + '" target="_blank" rel="noopener">立即報名</a>';
+  if (nx.bracketUrl) acts += '<a class="abtn abtn-bracket" href="' + esc(nx.bracketUrl) + '" target="_blank" rel="noopener">即時賽程表</a>';
+  actEl.innerHTML = acts;
+}
+
+function cardHTML(e, now){
+  const s = new Date(e.startsAt);
+  const live = isLive(e, now);
+  const loc = [e.city, e.district].filter(Boolean).join(" ");
+  const place = (e.venue || "") + (e.address ? "｜" + e.address : "");
+  let rows = "";
+  rows += '<div class="row"><span class="k">日期</span><span class="v">' + esc(fmtDate(s)) + '</span></div>';
+  rows += '<div class="row"><span class="k">時間</span><span class="v">' + esc(e.startsLabel ? (fmtTime(s) + "（" + e.startsLabel + "）") : fmtTime(s) + " 開賽") + '</span></div>';
+  if (loc) rows += '<div class="row"><span class="k">區域</span><span class="v">' + esc(loc) + '</span></div>';
+  if (place) rows += '<div class="row"><span class="k">地點</span><span class="v">' + esc(place) + '</span></div>';
+  if (e.format) rows += '<div class="row"><span class="k">賽制</span><span class="v">' + esc(e.format) + '</span></div>';
+  if (e.capacity) rows += '<div class="row"><span class="k">人數上限</span><span class="v">' + esc(e.capacity) + '</span></div>';
+  if (e.fee) rows += '<div class="row"><span class="k">報名費</span><span class="v">' + esc(e.fee) + '</span></div>';
+  if (e.registration) rows += '<div class="row"><span class="k">報名方式</span><span class="v">' + esc(e.registration) + '</span></div>';
+  let acts = "";
+  if (live && e.bracketUrl) acts += '<a class="abtn abtn-bracket" href="' + esc(e.bracketUrl) + '" target="_blank" rel="noopener">賽程表</a>';
+  if (e.registerUrl) acts += '<a class="abtn abtn-reg" href="' + esc(e.registerUrl) + '" target="_blank" rel="noopener">報名連結</a>';
+  if (e.sourceUrl) acts += '<a class="abtn abtn-src" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">來源連結</a>';
+  const srcLabel = SOURCE_LABELS[e.source] || e.source || "";
+  return '<article class="card">' +
+    '<div class="card-top"><span class="badge ' + badgeClass(e.grade) + '">' + esc(e.grade) + '</span>' +
+    (live ? '<span class="live-badge">比賽中</span>' : '') +
+    '<span class="card-date">' + esc(fmtDate(s)) + '</span></div>' +
+    '<div class="card-title">' + esc(e.title) + '</div>' +
+    '<div class="rows">' + rows + '</div>' +
+    (e.notes ? '<div class="notes">' + esc(e.notes) + '</div>' : '') +
+    (acts ? '<div class="card-actions">' + acts + '</div>' : '') +
+    '<div class="src-line">來源：' + esc(srcLabel) + '</div>' +
+    '</article>';
+}
+
+function renderList(now){
+  let vis = sortedEvents(now);
+  if (gradeFilter !== "全部") vis = vis.filter(e => gradeCat(e.grade) === gradeFilter);
+  if (cityFilter !== "全部") vis = vis.filter(e => e.city === cityFilter);
+  document.getElementById("list").innerHTML = vis.map(e => cardHTML(e, now)).join("");
+  document.getElementById("emptyBox").style.display = vis.length ? "none" : "block";
+}
+
+function buildFilters(){
+  const grades = ["全部","G1","G2","G3","自辦賽"];
+  const cities = ["全部","嘉義市","嘉義縣"];
+  const g = document.getElementById("gradeFilters");
+  grades.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "fbtn" + (v === gradeFilter ? " on" : "");
+    b.textContent = v;
+    b.onclick = () => { gradeFilter = v; buildFilters(); renderList(new Date()); };
+    g.appendChild(b);
+  });
+  const c = document.getElementById("cityFilters");
+  cities.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "fbtn" + (v === cityFilter ? " on" : "");
+    b.textContent = v;
+    b.onclick = () => { cityFilter = v; buildFilters(); renderList(new Date()); };
+    c.appendChild(b);
+  });
+}
+
+function tick(){
+  const now = new Date();
+  renderStats(now);
+  renderNext(now);
+  renderList(now);
+}
+
+fetch("events.json", {cache:"no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    EVENTS = Array.isArray(data) ? data : (data.events || []);
+    buildFilters();
+    tick();
+    setInterval(tick, 1000);
+  })
+  .catch(() => { document.getElementById("errBox").style.display = "block"; document.getElementById("nextTitle").textContent = "資料載入失敗"; });
+</script>
+</body>
+</html>
