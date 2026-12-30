@@ -24,10 +24,10 @@
   .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; letter-spacing:.14em; color:var(--green-chip); font-size:clamp(11px,3.2vw,14px);}
   h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(30px,9vw,58px); line-height:1.08; margin-top:2px;}
   .sub{color:var(--muted); margin-top:6px; font-size:clamp(14px,3.8vw,17px); font-weight:500;}
-  .author-badge{display:inline-block; margin-top:10px; background:var(--card); color:var(--ink); font-weight:700; font-size:clamp(13px,3.6vw,15px); padding:7px 13px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
+  .author-badge{display:block; margin-top:10px; background:var(--card); color:var(--ink); font-weight:700; font-size:clamp(13px,3.6vw,15px); line-height:1.5; padding:10px 16px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
   .author-badge .pen{color:var(--lime-dark); font-weight:900; margin-right:7px;}
   .author-badge b{font-weight:900;}
-  .trade-btn{display:block; margin-top:10px; text-align:center; background:var(--dark); color:var(--lime); font-weight:900; text-decoration:none; padding:11px 10px; font-size:clamp(14px,4vw,17px); clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);}
+  .trade-btn{display:flex; align-items:center; justify-content:center; margin-top:12px; text-align:center; background:var(--dark); color:var(--lime); font-weight:900; text-decoration:none; padding:13px 10px; font-size:clamp(14px,4vw,17px); clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);}
   .trade-note{color:var(--muted); font-size:12.5px; margin-top:6px;}
   /* stats */
   .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:14px 0 0;}
@@ -75,11 +75,12 @@
   .gwd{font-weight:900; font-size:clamp(15px,4.2vw,18px); color:var(--ink);}
   .grel{color:var(--red); font-weight:900; font-size:clamp(14px,4vw,17px);}
   .gcnt{color:var(--muted); font-weight:500; font-size:clamp(14px,4vw,16px);}
-  .card{background:var(--card); display:flex; gap:0; margin-bottom:14px; box-shadow:0 1px 3px rgba(16,21,28,.08); clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); overflow:hidden;}
-  .dateblock{flex:0 0 76px; align-self:flex-start; background:#e6ebf0; text-align:center; padding:12px 2px 10px; margin:15px 0 0 14px; clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);}
+  .card{background:var(--card); display:flex; flex-direction:column; padding:15px 16px 14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(16,21,28,.08); clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); overflow:hidden;}
+  .card-head-row{display:flex; gap:14px;}
+  .dateblock{flex:0 0 76px; align-self:flex-start; background:#e6ebf0; text-align:center; padding:12px 2px 10px; clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);}
   .db-day{font-family:Archivo,sans-serif; font-weight:900; font-size:36px; line-height:1; color:var(--ink);}
   .db-sub{color:var(--muted); font-size:12px; margin-top:7px; font-weight:500; line-height:1.4; white-space:nowrap;}
-  .card-main{flex:1; min-width:0; padding:15px 16px 14px 14px;}
+  .card-head{flex:1; min-width:0;}
   .card-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
   .live-badge{background:var(--red); color:#fff; font-weight:900; font-size:12px; padding:4px 10px; white-space:nowrap; animation:blink 1.2s steps(2) infinite; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
   @keyframes blink{50%{opacity:.55;}}
@@ -92,7 +93,7 @@
   .row{display:flex; gap:10px; padding:6px 0; font-size:14.5px; align-items:flex-start;}
   .row .k{color:var(--muted); flex:0 0 96px; white-space:nowrap; font-weight:500;}
   .row .k i{font-style:normal; margin-right:6px;}
-  .row .v{color:var(--ink); font-weight:700; line-height:1.55; word-break:break-word;}
+  .row .v{flex:1; min-width:0; color:var(--ink); font-weight:700; line-height:1.55; word-break:break-word;}
   .row .v.notes-v{font-weight:500;}
   .card-actions{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
   .btn-map-g{background:#e6ebf0; color:var(--ink); padding:10px 16px; font-size:14px;}
@@ -269,18 +270,20 @@ function cardHTML(e, now){
   if (e.sourceUrl) acts += '<a class="src-link" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">來源：' + esc(srcLabel) + '</a>';
   else acts += '<span class="src-link">來源：' + esc(srcLabel) + '</span>';
   return '<article class="card">' +
+    '<div class="card-head-row">' +
     '<div class="dateblock"><div class="db-day">' + p.day + '</div><div class="db-sub">' + p.month + '月・' + p.weekday + '</div></div>' +
-    '<div class="card-main">' +
+    '<div class="card-head">' +
     '<div class="card-top"><span class="badge ' + badgeClass(e.grade) + '">' + esc(e.grade) + '</span>' +
     (live ? '<span class="live-badge">比賽中</span>' : '') +
     (cont ? '<span class="cont-tag">接續場次</span>' : '') +
     '<span class="ctime">' + (cont ? esc(e.startsLabel) : '🕐 ' + fmtTime(s)) + '</span></div>' +
     '<div class="card-title">' + esc(e.title) + '</div>' +
     (locLine ? '<div class="card-loc">📍 ' + esc(locLine) + '</div>' : '') +
+    '</div></div>' +
     '<hr class="divider">' +
     '<div class="rows">' + rows + '</div>' +
     '<div class="card-actions">' + acts + '</div>' +
-    '</div></article>';
+    '</article>';
 }
 
 function renderList(now){
