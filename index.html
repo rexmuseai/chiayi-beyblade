@@ -10,6 +10,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rexmuseai.github.io/chiayi-beyblade/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10151c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="陀螺賽事">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,700;1,900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -137,7 +149,8 @@
 
   <footer>
     本專案由 瑞克（嘉義戰鬥陀螺約戰群）製作與維護<br>
-    資料來源：各主辦單位公開公告，實際賽事資訊以主辦單位最新公告為準。
+    資料來源：各主辦單位公開公告，實際賽事資訊以主辦單位最新公告為準。<br>
+    📲 把本站加到手機主畫面就像 App 一樣用：iPhone 用 Safari「分享 → 加入主畫面」；Android 用 Chrome 選單「安裝應用程式」。
   </footer>
 </div>
 
