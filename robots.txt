@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rexmuseai.github.io/chiayi-beyblade/sitemap.xml
