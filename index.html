@@ -18,29 +18,29 @@
   html{-webkit-text-size-adjust:100%;}
   body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC",system-ui,sans-serif; min-height:100vh;}
   .hazard{height:14px; background:repeating-linear-gradient(45deg,#c6f542 0 18px,#101216 18px 36px);}
-  .wrap{max-width:920px; margin:0 auto; padding:20px 16px 44px;}
+  .wrap{max-width:920px; margin:0 auto; padding:14px 16px 44px;}
   /* header */
   header{padding:8px 0 2px;}
   .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; letter-spacing:.14em; color:var(--green-chip); font-size:clamp(11px,3.2vw,14px);}
   h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(30px,9vw,58px); line-height:1.08; margin-top:2px;}
-  .sub{color:var(--muted); margin-top:8px; font-size:clamp(14px,3.8vw,17px); font-weight:500;}
-  .author-badge{display:inline-block; margin-top:14px; background:var(--card); color:var(--ink); font-weight:700; font-size:clamp(13px,3.6vw,15px); padding:9px 16px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
+  .sub{color:var(--muted); margin-top:6px; font-size:clamp(14px,3.8vw,17px); font-weight:500;}
+  .author-badge{display:inline-block; margin-top:10px; background:var(--card); color:var(--ink); font-weight:700; font-size:clamp(13px,3.6vw,15px); padding:7px 13px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
   .author-badge .pen{color:var(--lime-dark); font-weight:900; margin-right:7px;}
   .author-badge b{font-weight:900;}
-  .trade-btn{display:block; margin-top:14px; text-align:center; background:var(--dark); color:var(--lime); font-weight:900; text-decoration:none; padding:15px 10px; font-size:clamp(15px,4.4vw,19px); clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);}
-  .trade-note{color:var(--muted); font-size:13px; margin-top:8px;}
+  .trade-btn{display:block; margin-top:10px; text-align:center; background:var(--dark); color:var(--lime); font-weight:900; text-decoration:none; padding:11px 10px; font-size:clamp(14px,4vw,17px); clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);}
+  .trade-note{color:var(--muted); font-size:12.5px; margin-top:6px;}
   /* stats */
-  .stats{display:flex; gap:10px; flex-wrap:wrap; margin:20px 0 2px;}
-  .pill{background:var(--card); color:var(--ink); font-weight:700; font-size:clamp(13px,3.6vw,15px); padding:10px 16px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%); white-space:nowrap;}
-  .pill b{font-family:Archivo,sans-serif; font-weight:900; font-size:1.12em; margin:0 2px;}
+  .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:14px 0 0;}
+  .pill{background:var(--card); color:var(--ink); font-weight:700; font-size:12.5px; padding:7px 9px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); white-space:nowrap;}
+  .pill b{font-family:Archivo,sans-serif; font-weight:900; font-size:1.12em; margin:0 1px;}
   /* filters */
-  .filters{margin-top:20px; display:flex; flex-direction:column; gap:10px;}
-  .frow{display:flex; gap:8px; flex-wrap:wrap;}
-  .fbtn{background:var(--card); color:var(--ink); border:1px solid var(--line); padding:9px 18px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:15px; font-weight:900; cursor:pointer; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+  .filters{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+  .frow{display:flex; gap:6px; flex-wrap:nowrap;}
+  .fbtn{background:var(--card); color:var(--ink); border:1px solid var(--line); padding:7px 11px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:15px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .fbtn.on-grade{background:var(--dark); color:#fff; border-color:var(--dark);}
   .fbtn.on-city{background:var(--green-chip); color:#fff; border-color:var(--green-chip);}
   /* NEXT BATTLE */
-  .next-label{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.16em; color:#8a94a1; font-size:clamp(15px,4.2vw,20px); margin-top:26px;}
+  .next-label{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.16em; color:#8a94a1; font-size:clamp(15px,4.2vw,20px); margin-top:20px;}
   .next-card{margin-top:10px; background:var(--dark); color:#fff; clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); overflow:hidden;}
   .nx-hazard{height:11px; background:repeating-linear-gradient(45deg,#c6f542 0 16px,#101216 16px 32px);}
   .nx-body{padding:20px 20px 22px; position:relative;}
@@ -76,9 +76,9 @@
   .grel{color:var(--red); font-weight:900; font-size:clamp(14px,4vw,17px);}
   .gcnt{color:var(--muted); font-weight:500; font-size:clamp(14px,4vw,16px);}
   .card{background:var(--card); display:flex; gap:0; margin-bottom:14px; box-shadow:0 1px 3px rgba(16,21,28,.08); clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); overflow:hidden;}
-  .dateblock{flex:0 0 74px; background:#e6ebf0; text-align:center; padding:16px 4px 12px; clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);}
+  .dateblock{flex:0 0 76px; align-self:flex-start; background:#e6ebf0; text-align:center; padding:12px 2px 10px; margin:15px 0 0 14px; clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);}
   .db-day{font-family:Archivo,sans-serif; font-weight:900; font-size:36px; line-height:1; color:var(--ink);}
-  .db-sub{color:var(--muted); font-size:12.5px; margin-top:7px; font-weight:500; line-height:1.4;}
+  .db-sub{color:var(--muted); font-size:12px; margin-top:7px; font-weight:500; line-height:1.4; white-space:nowrap;}
   .card-main{flex:1; min-width:0; padding:15px 16px 14px 14px;}
   .card-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
   .live-badge{background:var(--red); color:#fff; font-weight:900; font-size:12px; padding:4px 10px; white-space:nowrap; animation:blink 1.2s steps(2) infinite; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
