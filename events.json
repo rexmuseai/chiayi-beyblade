@@ -1,27 +1,5 @@
 [
  {
-  "address": "嘉義市西區興業西路100號",
-  "bracketUrl": null,
-  "capacity": 32,
-  "city": "嘉義市",
-  "district": "西區",
-  "endsAt": "2026-12-30T19:00:00+08:00",
-  "fee": null,
-  "format": "公開賽",
-  "grade": "G3",
-  "id": 1,
-  "notes": "聯絡電話：0983-611272",
-  "prizes": null,
-  "registerUrl": "https://reurl.cc/YDLorl",
-  "registration": "線上+現場",
-  "source": "beybladeai",
-  "sourceUrl": "https://beybladeai.com/events/luma-g3_d7d02f7c59a3c080f4898d1fd7078a1a/",
-  "startsAt": "2026-12-30T18:00:00+08:00",
-  "startsLabel": null,
-  "title": "夾子園 嘉義 G3官方賽",
-  "venue": "夾子園 嘉義"
- },
- {
   "address": "嘉義市西區文化路17-20號",
   "bracketUrl": null,
   "capacity": 48,
