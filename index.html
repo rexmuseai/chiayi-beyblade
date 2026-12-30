@@ -57,14 +57,17 @@ if ('serviceWorker' in navigator) {
   .feed-counts b{color:#fff; font-family:Archivo,sans-serif;}
   .feed-main{margin-top:8px; font-weight:900; font-size:clamp(15px,4.4vw,18px); color:var(--lime);}
   .feed-main.zero{color:#c7cfda;}
-  .feed-items{margin-top:10px; display:flex; flex-direction:column; gap:7px;}
-  .feed-item{display:flex; align-items:center; gap:8px; background:var(--dark2); padding:8px 11px; font-size:13.5px; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
-  .feed-badge{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:11.5px; padding:3px 9px; color:#10131a; white-space:nowrap; clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);}
+  .feed-marquee{margin-top:10px; overflow:hidden; background:var(--dark2); padding:9px 0; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%); -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);}
+  .feed-track{display:inline-flex; white-space:nowrap; will-change:transform; animation:feedScroll 18s linear infinite;}
+  .feed-marquee:hover .feed-track{animation-play-state:paused;}
+  @keyframes feedScroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){ .feed-track{animation:none;} }
+  .fm-item{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; color:#e7edf4; font-weight:500;}
+  .fm-badge{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:11.5px; padding:3px 9px; color:#10131a; clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);}
   .fb-instant{background:#fb923c;} .fb-scheduled{background:#60a5fa;}
-  .feed-venue{font-weight:900; color:#fff; white-space:nowrap;}
-  .feed-meta{color:#9aa7b8; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .feed-join{margin-left:auto; color:#e7edf4; font-weight:700; white-space:nowrap;}
-  .feed-join b{color:var(--lime);}
+  .fm-venue{font-weight:900; color:#fff;}
+  .fm-item b{color:var(--lime);}
+  .fm-sep{color:#5b6a7a; margin:0 14px; font-weight:900;}
   .feed-btn{display:flex; align-items:center; justify-content:center; margin-top:12px; background:var(--lime); color:#101604; font-weight:900; text-decoration:none; padding:12px 10px; font-size:clamp(14.5px,4.2vw,16.5px); clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);}
   /* stats */
   .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:14px 0 0;}
@@ -474,24 +477,28 @@ function loadEvents(){
 function renderBattles(d){
   const sec = document.getElementById("battleFeed");
   const items = (d.items || []).slice(0, 5);
-  let rows = "";
+  let segs = "";
   items.forEach(it => {
     const badge = it.mode === "instant"
-      ? '<span class="feed-badge fb-instant">即時</span>'
-      : '<span class="feed-badge fb-scheduled">預約</span>';
+      ? '<span class="fm-badge fb-instant">即時</span>'
+      : '<span class="fm-badge fb-scheduled">預約</span>';
     const meta = [it.district, it.startsLabel].filter(Boolean).join("・");
-    rows += '<div class="feed-item">' + badge +
-      '<span class="feed-venue">' + esc(it.venue || "") + '</span>' +
-      (meta ? '<span class="feed-meta">' + esc(meta) + '</span>' : '') +
-      '<span class="feed-join">已接戰 <b>' + (it.joinedCount || 0) + '</b>/' + (it.wantedCount || 0) + '</span></div>';
+    segs += '<span class="fm-item">' + badge +
+      '<span class="fm-venue">' + esc(it.venue || "") + '</span>' +
+      (meta ? '<span>' + esc(meta) + '</span>' : '') +
+      '<span>已接戰 <b>' + (it.joinedCount || 0) + '</b>/' + (it.wantedCount || 0) + '</span></span>' +
+      '<span class="fm-sep">•</span>';
   });
+  const rows = segs
+    ? '<div class="feed-marquee"><div class="feed-track" style="animation-duration:' + Math.max(14, items.length * 7) + 's">' + segs + segs + '</div></div>'
+    : "";
   const n = d.activeCount || 0;
   sec.innerHTML =
     '<div class="feed-hazard"></div><div class="feed-body">' +
     '<div class="feed-top"><span class="feed-title"><i>⚡</i> 約戰快訊</span>' +
     '<span class="feed-counts">即時 <b>' + (d.instantCount || 0) + '</b>・預約 <b>' + (d.scheduledCount || 0) + '</b></span></div>' +
     (n > 0
-      ? '<div class="feed-main">目前 ' + n + ' 場約戰進行中，缺對手！</div>' + (rows ? '<div class="feed-items">' + rows + '</div>' : '')
+      ? '<div class="feed-main">目前 ' + n + ' 場約戰進行中，缺對手！</div>' + rows
       : '<div class="feed-main zero">目前沒有進行中的約戰——來發起一場，找人開打！</div>') +
     '<a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">⚔ 去交易區約戰 →</a>' +
     '</div>';
