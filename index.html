@@ -49,14 +49,13 @@ if ('serviceWorker' in navigator) {
   /* battle feed */
   .feed{margin-top:14px; background:var(--dark); color:#fff; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); overflow:hidden;}
   .feed-hazard{height:11px; background:repeating-linear-gradient(45deg,#c6f542 0 16px,#101216 16px 32px);}
-  .feed-body{padding:14px 16px 16px;}
-  .feed-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
-  .feed-title{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:clamp(17px,5vw,21px); color:#fff;}
+  .feed-body{padding:12px 14px 13px;}
+  .feed-top{display:flex; align-items:center; gap:9px; flex-wrap:nowrap;}
+  .feed-title{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:clamp(16px,4.8vw,20px); color:#fff; white-space:nowrap;}
   .feed-title i{color:var(--gold); font-style:normal;}
-  .feed-counts{margin-left:auto; color:#9aa7b8; font-size:12.5px; font-weight:700; white-space:nowrap;}
-  .feed-counts b{color:#fff; font-family:Archivo,sans-serif;}
-  .feed-main{margin-top:8px; font-weight:900; font-size:clamp(15px,4.4vw,18px); color:var(--lime);}
-  .feed-main.zero{color:#c7cfda;}
+  .feed-status{font-weight:700; font-size:13.5px; color:#9aa7b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+  .feed-status b{color:var(--lime); font-family:Archivo,sans-serif; font-size:1.15em;}
+  .feed-status .dim{color:#5f6d7d;}
   .feed-marquee{margin-top:10px; overflow:hidden; background:var(--dark2); padding:9px 0; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%); -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);}
   .feed-track{display:inline-flex; white-space:nowrap; will-change:transform; animation:feedScroll 18s linear infinite;}
   .feed-marquee:hover .feed-track{animation-play-state:paused;}
@@ -68,7 +67,7 @@ if ('serviceWorker' in navigator) {
   .fm-venue{font-weight:900; color:#fff;}
   .fm-item b{color:var(--lime);}
   .fm-sep{color:#5b6a7a; margin:0 14px; font-weight:900;}
-  .feed-btn{display:flex; align-items:center; justify-content:center; margin-top:12px; background:var(--lime); color:#101604; font-weight:900; text-decoration:none; padding:12px 10px; font-size:clamp(14.5px,4.2vw,16.5px); clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);}
+  .feed-btn{margin-left:auto; flex:0 0 auto; background:var(--lime); color:#101604; font-weight:900; text-decoration:none; padding:9px 14px; font-size:14px; white-space:nowrap; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
   /* stats */
   .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:14px 0 0;}
   .pill{background:var(--card); color:var(--ink); font-weight:700; font-size:12.5px; padding:7px 9px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); white-space:nowrap;}
@@ -491,14 +490,15 @@ function renderBattles(d){
     ? '<div class="feed-marquee"><div class="feed-track" style="animation-duration:' + Math.max(14, items.length * 7) + 's">' + segs + segs + '</div></div>'
     : "";
   const n = d.activeCount || 0;
+  const status = n > 0
+    ? '目前 <b>' + n + '</b> 場進行中 <span class="dim">即時 ' + (d.instantCount || 0) + '・預約 ' + (d.scheduledCount || 0) + '</span>'
+    : '目前沒有進行中的約戰';
   sec.innerHTML =
     '<div class="feed-hazard"></div><div class="feed-body">' +
     '<div class="feed-top"><span class="feed-title"><i>⚡</i> 約戰快訊</span>' +
-    '<span class="feed-counts">即時 <b>' + (d.instantCount || 0) + '</b>・預約 <b>' + (d.scheduledCount || 0) + '</b></span></div>' +
-    (n > 0
-      ? '<div class="feed-main">目前 ' + n + ' 場約戰進行中，缺對手！</div>' + rows
-      : '<div class="feed-main zero">目前沒有進行中的約戰——來發起一場，找人開打！</div>') +
-    '<a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">⚔ 去交易區約戰 →</a>' +
+    '<span class="feed-status">' + status + '</span>' +
+    '<a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">去約戰 →</a></div>' +
+    (n > 0 ? rows : '') +
     '</div>';
   sec.style.display = "";
 }
