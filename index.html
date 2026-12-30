@@ -436,15 +436,22 @@ function tick(){
   renderList(now);
 }
 
-fetch("events.json", {cache:"no-store"})
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    EVENTS = Array.isArray(data) ? data : (data.events || []);
-    buildFilters();
-    tick();
-    setInterval(tick, 1000);
-  })
-  .catch(() => { document.getElementById("errBox").style.display = "block"; });
+let loaded = false;
+function loadEvents(){
+  fetch("events.json?t=" + Date.now(), {cache:"no-store"})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      EVENTS = Array.isArray(data) ? data : (data.events || []);
+      buildFilters();
+      tick();
+      if (!loaded) { loaded = true; setInterval(tick, 1000); }
+      document.getElementById("errBox").style.display = "none";
+    })
+    .catch(() => { if (!loaded) document.getElementById("errBox").style.display = "block"; });
+}
+loadEvents();
+setInterval(loadEvents, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadEvents(); });
 </script>
 </body>
 </html>
