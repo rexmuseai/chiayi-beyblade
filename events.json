@@ -374,6 +374,28 @@
   "venue": "88玩具夢工廠"
  },
  {
+  "address": "嘉義縣朴子市光復路58號",
+  "bracketUrl": null,
+  "capacity": null,
+  "city": "嘉義縣",
+  "district": "朴子市",
+  "endsAt": null,
+  "fee": "200 元",
+  "format": "三顆陀螺・單淘汰制",
+  "grade": "自辦賽",
+  "id": 46,
+  "notes": "來源：陀螺賽事網站用群組，公告日期 2026-12-31；原始出處以公告內文為準。主辦：炒味鮮x朴居串燒。滿16人開賽（人數上限未註明）。禁止盜版零件、改裝零件、金屬軸心。",
+  "prizes": "CX-00黑金龍王閃擊、UX-00藍武士、凱旋極神1-70K、子彈獅鷲MT",
+  "registerUrl": null,
+  "registration": "串文留言或標記留言報名",
+  "source": "other",
+  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
+  "startsAt": "2027-01-10T13:50:00+08:00",
+  "startsLabel": "報到 13:30，開賽 13:50",
+  "title": "黑金龍王盃",
+  "venue": "炒味鮮x朴居串燒"
+ },
+ {
   "address": "嘉義市西區徐州六街49號",
   "bracketUrl": null,
   "capacity": 32,
