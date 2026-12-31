@@ -147,6 +147,7 @@ if ('serviceWorker' in navigator) {
   .nx-src a{color:#8a94a1; text-decoration:underline; text-underline-offset:3px;}
   .nx-none{font-weight:900; font-size:20px; padding:6px 0 2px;}
   .nx-filtered{font-size:11px; font-weight:900; letter-spacing:.06em; color:var(--lime); border:1px solid rgba(190,242,100,.55); padding:2px 7px; white-space:nowrap;}
+  .more-btn{width:100%; margin-top:10px; background:var(--dark); color:#fff; border:none; padding:13px 12px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:15px; cursor:pointer; clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);}
   .nx-tagrow{display:flex; align-items:center; gap:8px;}
   .nx-tagdot{width:8px; height:8px; border-radius:50%; background:#4ade80; animation:blink 1.6s steps(2) infinite;}
   .nx-tagtxt{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.14em; color:var(--lime); font-size:15px;}
@@ -254,6 +255,7 @@ if ('serviceWorker' in navigator) {
   <section class="next-card" id="nextCard"></section>
 
   <div id="list"></div>
+  <div id="moreBox" style="display:none"><button class="more-btn" id="moreBtn" type="button">顯示更多（還有 <span id="moreCnt"></span> 場）</button></div>
   <div class="empty" id="emptyBox" style="display:none">目前沒有符合條件的場次</div>
   <div class="err" id="errBox" style="display:none">賽事資料載入失敗，請稍後再試。</div>
 
@@ -338,6 +340,9 @@ const CONT_LABEL = "第一場結束後接著開賽";
 let EVENTS = [];
 let dateFilter = "全部";
 let pickedDate = "";
+let currentNext = null;
+let lastFullRender = 0;
+let listLimit = 60;
 let gradeFilter = "全部";
 let cityFilter = "全部";
 
@@ -421,6 +426,7 @@ function renderStats(now){
 function renderNext(now){
   const active = filtersActive();
   const nx = nextBattle(now, active ? filteredEvents(now) : null);
+  currentNext = nx;
   const card = document.getElementById("nextCard");
   if (!nx){
     card.innerHTML = '<div class="nx-hazard"></div><div class="nx-body"><div class="nx-none">' + (active ? "目前沒有符合篩選條件的比賽" : "目前沒有即將開始的比賽") + '</div></div>';
@@ -563,8 +569,9 @@ function matchDate(e, now){
 
 function renderList(now){
   const vis = filteredEvents(now);
+  const shown = vis.slice(0, listLimit);
   const groups = new Map();
-  vis.forEach(e => {
+  shown.forEach(e => {
     const k = taipeiDateKey(new Date(e.startsAt));
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(e);
@@ -582,6 +589,9 @@ function renderList(now){
   });
   document.getElementById("list").innerHTML = html;
   document.getElementById("emptyBox").style.display = vis.length ? "none" : "block";
+  const moreBox = document.getElementById("moreBox");
+  moreBox.style.display = vis.length > listLimit ? "block" : "none";
+  if (vis.length > listLimit) document.getElementById("moreCnt").textContent = vis.length - listLimit;
 }
 
 function buildFilters(){
@@ -592,7 +602,7 @@ function buildFilters(){
     const b = document.createElement("button");
     b.className = "fbtn" + (v === dateFilter && !pickedDate ? " on-date" : "");
     b.textContent = v === "全部" ? "全部日期" : v;
-    b.onclick = () => { dateFilter = v; pickedDate = ""; buildFilters(); renderNext(new Date()); renderList(new Date()); };
+    b.onclick = () => { dateFilter = v; pickedDate = ""; listLimit = 60; buildFilters(); fullRender(new Date()); };
     df.appendChild(b);
   });
   const dpick = document.getElementById("datePick");
@@ -602,7 +612,7 @@ function buildFilters(){
   let maxKey = "";
   EVENTS.forEach(e => { const k = taipeiDateKey(new Date(e.startsAt)); if (k > maxKey) maxKey = k; });
   if (maxKey) dpick.max = maxKey;
-  dpick.onchange = () => { pickedDate = dpick.value; buildFilters(); renderNext(new Date()); renderList(new Date()); };
+  dpick.onchange = () => { pickedDate = dpick.value; listLimit = 60; buildFilters(); fullRender(new Date()); };
   const grades = [
     {label:"全部", value:"全部"},
     {label:"G3", value:"G3"},
@@ -621,7 +631,7 @@ function buildFilters(){
     const b = document.createElement("button");
     b.className = "fbtn" + (o.value === gradeFilter ? " on-grade" : "");
     b.textContent = o.label;
-    b.onclick = () => { gradeFilter = o.value; buildFilters(); renderNext(new Date()); renderList(new Date()); };
+    b.onclick = () => { gradeFilter = o.value; listLimit = 60; buildFilters(); fullRender(new Date()); };
     g.appendChild(b);
   });
   const c = document.getElementById("cityFilters");
@@ -630,7 +640,7 @@ function buildFilters(){
     const b = document.createElement("button");
     b.className = "fbtn" + (v === cityFilter ? " on-city" : "");
     b.textContent = v;
-    b.onclick = () => { cityFilter = v; buildFilters(); renderNext(new Date()); renderList(new Date()); };
+    b.onclick = () => { cityFilter = v; listLimit = 60; buildFilters(); fullRender(new Date()); };
     c.appendChild(b);
   });
   const activeFilters = (dateFilter !== "全部" || pickedDate ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter !== "全部" ? 1 : 0);
@@ -650,14 +660,29 @@ filterToggleEl.onclick = () => {
 };
 document.getElementById("filterClear").onclick = () => {
   dateFilter = "全部"; pickedDate = ""; gradeFilter = "全部"; cityFilter = "全部";
-  buildFilters(); renderNext(new Date()); renderList(new Date());
+  listLimit = 60; buildFilters(); fullRender(new Date());
 };
+document.getElementById("moreBtn").onclick = () => { listLimit += 60; renderList(new Date()); };
 
-function tick(){
-  const now = new Date();
+function fullRender(now){
+  lastFullRender = now.getTime();
   renderStats(now);
   renderNext(now);
   renderList(now);
+}
+function updateCountdown(now){
+  if (!currentNext) return;
+  const remain = Math.max(0, new Date(currentNext.startsAt) - now);
+  const nums = document.querySelectorAll("#nextCard .cd-num");
+  if (nums.length < 3) return;
+  nums[0].textContent = String(Math.floor(remain / 3600000)).padStart(2, "0");
+  nums[1].textContent = String(Math.floor(remain % 3600000 / 60000)).padStart(2, "0");
+  nums[2].textContent = String(Math.floor(remain % 60000 / 1000)).padStart(2, "0");
+}
+function tick(){
+  const now = new Date();
+  updateCountdown(now);
+  if (now.getTime() - lastFullRender >= 60000) fullRender(now);
 }
 
 let loaded = false;
@@ -667,7 +692,7 @@ function loadEvents(){
     .then(data => {
       EVENTS = Array.isArray(data) ? data : (data.events || []);
       buildFilters();
-      tick();
+      fullRender(new Date());
       if (!loaded) { loaded = true; setInterval(tick, 1000); }
       document.getElementById("errBox").style.display = "none";
     })
@@ -732,7 +757,7 @@ document.getElementById('miShare').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(url); const tx = document.getElementById('miShareTx'); tx.textContent = '連結已複製'; setTimeout(() => { tx.textContent = '分享本站'; closeMenu(); }, 1200); } catch (e) {}
 });
 loadEvents();
-setInterval(loadEvents, 60000);
+setInterval(() => { if (!document.hidden) loadEvents(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadEvents(); } });
 </script>
 </body>
