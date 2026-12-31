@@ -1,4 +1,4 @@
-const CACHE = 'beyblade-v12';
+const CACHE = 'beyblade-v13';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icons/beyblade.png', './icons/cart.png', './icons/gavel.png', './icons/swords.png', './icons/trophy.png', './icons/medal.png', './icons/clash.webp', './icons/clash-anim.webp'];
 
 self.addEventListener('install', (e) => {
