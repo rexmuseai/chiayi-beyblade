@@ -71,9 +71,9 @@ if ('serviceWorker' in navigator) {
   .feed-btn{margin-left:auto; flex:0 0 auto; background:var(--lime); color:#101604; font-weight:900; text-decoration:none; padding:10px 16px; font-size:15px; white-space:nowrap; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
   .feed-points{margin-top:7px; font-weight:700; font-size:13.5px; color:#c7cfda; line-height:1.5;}
   .feed-points b{color:#fff;}
-  .feed-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;}
-  .feed-chip{background:var(--dark2); color:#e7edf4; font-size:12.5px; font-weight:700; padding:5px 10px; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
-  .feed-chip i{color:var(--lime); font-style:normal; margin-right:4px;}
+  .feed-chips{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px;}
+  .feed-chip{background:var(--dark2); color:#e7edf4; font-size:clamp(11px,3.1vw,12.5px); font-weight:700; padding:6px 2px; text-align:center; white-space:nowrap; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
+  .feed-chip i{color:var(--lime); font-style:normal; margin-right:2px;}
   .feed-hook{margin-top:9px; font-size:13px; font-weight:700; color:var(--gold); line-height:1.5;}
   /* stats */
   .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:10px 0 0;}
@@ -176,7 +176,7 @@ if ('serviceWorker' in navigator) {
     <div class="feed-top"><span class="feed-title"><span class="dot"></span><i>⚡</i> 交易・約戰區</span><a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">免費加入 →</a></div>
     <div class="feed-points"><b>會員審核制・杜絕詐騙</b>——買賣、競標、約戰都在嘉義陀螺交易區，登入才看得到聯絡方式，交易更安心。</div>
     <div class="feed-chips"><span class="feed-chip"><i>🛒</i>二手買賣</span><span class="feed-chip"><i>🔨</i>競標</span><span class="feed-chip"><i>⚔</i>約戰揪人</span><span class="feed-chip"><i>🏆</i>積分排行榜</span></div>
-    <div class="feed-hook">🎖 現在加入就是創始會員（金色徽章），之後收費永久半價</div>
+    <div class="feed-hook">🏅 現在加入就是創始會員（金色徽章）</div>
   </div>
 </section>
 
