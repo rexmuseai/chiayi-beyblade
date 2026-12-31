@@ -107,6 +107,10 @@ if ('serviceWorker' in navigator) {
   .filters[hidden]{display:none;}
   .flabel{font-size:12px; font-weight:900; letter-spacing:.1em; color:#8a94a1; margin-bottom:4px;}
   .frow{display:flex; gap:6px; flex-wrap:wrap;}
+  .dpick-row{display:flex; align-items:center; gap:8px; margin-top:7px;}
+  .dpick-lab{font-size:12.5px; font-weight:900; letter-spacing:.06em; color:#8a94a1; white-space:nowrap;}
+  .dpick{flex:1; min-width:0; background:#edf1f5; border:none; padding:7px 10px; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink); clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
+  .dpick.on{background:var(--dark); color:var(--lime); color-scheme:dark;}
   .fbtn{background:#edf1f5; color:var(--ink); border:none; padding:6px 10px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:13.5px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .fbtn.on-grade{background:var(--dark); color:#fff; border-color:var(--dark);}
   .fbtn.on-city{background:var(--green-chip); color:#fff; border-color:var(--green-chip);}
@@ -240,7 +244,7 @@ if ('serviceWorker' in navigator) {
       <button class="filter-clear" id="filterClear" type="button" hidden>清除全部</button>
     </div>
     <div class="filters" id="filterPanel" hidden>
-      <div class="fgroup"><div class="flabel">日期</div><div class="frow" id="dateFilters"></div></div>
+      <div class="fgroup"><div class="flabel">日期</div><div class="frow" id="dateFilters"></div><div class="dpick-row"><span class="dpick-lab">或選一天</span><input type="date" id="datePick" class="dpick"></div></div>
       <div class="fgroup"><div class="flabel">等級</div><div class="frow" id="gradeFilters"></div></div>
       <div class="fgroup"><div class="flabel">縣市</div><div class="frow" id="cityFilters"></div></div>
     </div>
@@ -331,6 +335,7 @@ if ('serviceWorker' in navigator) {
 const CONT_LABEL = "第一場結束後接著開賽";
 let EVENTS = [];
 let dateFilter = "全部";
+let pickedDate = "";
 let gradeFilter = "全部";
 let cityFilter = "全部";
 
@@ -542,7 +547,8 @@ function matchDate(e, now){
 
 function renderList(now){
   let vis = sortedEvents(now);
-  if (dateFilter !== "全部") vis = vis.filter(e => matchDate(e, now));
+  if (pickedDate) vis = vis.filter(e => taipeiDateKey(new Date(e.startsAt)) === pickedDate);
+  else if (dateFilter !== "全部") vis = vis.filter(e => matchDate(e, now));
   if (gradeFilter !== "全部") vis = vis.filter(e => gradeCat(e.grade) === gradeFilter);
   if (cityFilter !== "全部") vis = vis.filter(e => e.city === cityFilter);
   const groups = new Map();
@@ -572,11 +578,19 @@ function buildFilters(){
   df.innerHTML = "";
   dateOpts.forEach(v => {
     const b = document.createElement("button");
-    b.className = "fbtn" + (v === dateFilter ? " on-date" : "");
+    b.className = "fbtn" + (v === dateFilter && !pickedDate ? " on-date" : "");
     b.textContent = v === "全部" ? "全部日期" : v;
-    b.onclick = () => { dateFilter = v; buildFilters(); renderList(new Date()); };
+    b.onclick = () => { dateFilter = v; pickedDate = ""; buildFilters(); renderList(new Date()); };
     df.appendChild(b);
   });
+  const dpick = document.getElementById("datePick");
+  dpick.value = pickedDate;
+  dpick.className = "dpick" + (pickedDate ? " on" : "");
+  dpick.min = taipeiDateKey(new Date());
+  let maxKey = "";
+  EVENTS.forEach(e => { const k = taipeiDateKey(new Date(e.startsAt)); if (k > maxKey) maxKey = k; });
+  if (maxKey) dpick.max = maxKey;
+  dpick.onchange = () => { pickedDate = dpick.value; buildFilters(); renderList(new Date()); };
   const grades = [
     {label:"全部", value:"全部"},
     {label:"G3", value:"G3"},
@@ -605,7 +619,7 @@ function buildFilters(){
     b.onclick = () => { cityFilter = v; buildFilters(); renderList(new Date()); };
     c.appendChild(b);
   });
-  const activeFilters = (dateFilter !== "全部" ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter !== "全部" ? 1 : 0);
+  const activeFilters = (dateFilter !== "全部" || pickedDate ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter !== "全部" ? 1 : 0);
   const ftBadge = document.getElementById("ftBadge");
   ftBadge.hidden = activeFilters === 0;
   ftBadge.textContent = activeFilters;
@@ -621,7 +635,7 @@ filterToggleEl.onclick = () => {
   filterToggleEl.setAttribute("aria-expanded", open ? "true" : "false");
 };
 document.getElementById("filterClear").onclick = () => {
-  dateFilter = "全部"; gradeFilter = "全部"; cityFilter = "全部";
+  dateFilter = "全部"; pickedDate = ""; gradeFilter = "全部"; cityFilter = "全部";
   buildFilters(); renderList(new Date());
 };
 
