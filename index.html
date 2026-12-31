@@ -93,9 +93,10 @@ if ('serviceWorker' in navigator) {
   .toolbar{background:var(--card); margin-top:10px; padding:10px 12px 11px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
   /* stats */
   .stats{display:flex; gap:6px; margin:0;}
-  .pill{flex:1; display:flex; align-items:center; justify-content:center; gap:3px; background:#f2f5f8; color:var(--ink); font-weight:700; font-size:12.5px; white-space:nowrap; padding:7px 2px; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
-  .pill svg{width:14px; height:14px; flex:none;}
-  .pill b{font-family:Archivo,sans-serif; font-weight:900; font-size:15px; margin:0 1px;}
+  .pill{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f2f5f8; color:var(--ink); padding:7px 2px 6px; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
+  .pnum{font-family:Archivo,sans-serif; font-weight:900; font-size:19px; line-height:1.1; color:var(--ink);}
+  .pnum .unit{font-family:"Noto Sans TC",sans-serif; font-size:11px; font-weight:700; color:#8a94a1; margin-left:2px;}
+  .plabel{font-size:11.5px; font-weight:700; color:#68727f; letter-spacing:.05em; margin-top:1px; white-space:nowrap;}
   /* filters */
   .filterbar{display:flex; gap:6px; margin-top:9px;}
   .filter-toggle{flex:1; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--dark); color:#fff; border:none; padding:9px 12px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:14.5px; font-weight:900; cursor:pointer; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
@@ -398,9 +399,9 @@ function renderStats(now){
   const g = vis.filter(e => ["G1","G2","G3"].includes(e.grade)).length;
   const custom = vis.filter(e => gradeCat(e.grade) === "自辦賽").length;
   document.getElementById("stats").innerHTML =
-    '<span class="pill">' + IC.swords + ' 即將開打 <b>' + vis.length + '</b> 場</span>' +
-    '<span class="pill">' + IC.trophy + ' 官方 G 賽 <b>' + g + '</b> 場</span>' +
-    '<span class="pill">店家自辦 <b>' + custom + '</b> 場</span>';
+    '<span class="pill"><span class="pnum">' + vis.length + '<span class="unit">場</span></span><span class="plabel">即將開打</span></span>' +
+    '<span class="pill"><span class="pnum">' + g + '<span class="unit">場</span></span><span class="plabel">官方 G 賽</span></span>' +
+    '<span class="pill"><span class="pnum">' + custom + '<span class="unit">場</span></span><span class="plabel">店家自辦</span></span>';
 }
 
 function renderNext(now){
