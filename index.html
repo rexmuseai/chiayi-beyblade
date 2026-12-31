@@ -37,9 +37,14 @@ if ('serviceWorker' in navigator) {
   .hazard{height:14px; background:repeating-linear-gradient(45deg,#c6f542 0 18px,#101216 18px 36px);}
   .wrap{max-width:920px; margin:0 auto; padding:14px 16px 44px;}
   /* header */
-  header{padding:2px 0 0;}
+  header{padding:2px 0 0; position:sticky; top:0; z-index:55; background:var(--bg); transition:padding .18s ease, box-shadow .18s ease;}
+  header.compact{padding-bottom:7px; box-shadow:0 8px 18px rgba(16,21,28,.14);}
+  header.compact .kicker, header.compact .sub{display:none;}
+  header.compact .site-logo{width:34px; height:34px; border-radius:9px;}
+  header.compact h1{font-size:21px;}
+  header.compact .menu-btn{width:33px; height:33px; border-radius:9px;}
   .head-row{display:flex; align-items:center; gap:8px;}
-  .site-logo{width:50px; height:50px; border-radius:13px; flex:none; box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  .site-logo{width:50px; height:50px; border-radius:13px; flex:none; box-shadow:0 4px 14px rgba(0,0,0,.35); transition:width .18s ease, height .18s ease;}
   .head-txt{min-width:0;}
   .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; letter-spacing:.14em; color:var(--green-chip); font-size:clamp(11px,3.2vw,14px);}
   h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(26px,7.6vw,50px); line-height:1.08; margin-top:0;}
@@ -609,6 +614,13 @@ function closeMenu(){ menuPop.hidden = true; menuBtn.setAttribute('aria-expanded
 menuBtn.addEventListener('click', (e) => { e.stopPropagation(); const open = menuPop.hidden; menuPop.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); });
 document.addEventListener('click', (e) => { if (!menuPop.hidden && !menuPop.contains(e.target)) closeMenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+const hdr = document.querySelector('header');
+let hdrTick = false;
+addEventListener('scroll', () => {
+  if (hdrTick) return;
+  hdrTick = true;
+  requestAnimationFrame(() => { hdr.classList.toggle('compact', scrollY > 56); hdrTick = false; });
+}, { passive: true });
 document.getElementById('miAbout').addEventListener('click', () => { const a = document.getElementById('menuAbout'); a.hidden = !a.hidden; });
 document.getElementById('miShare').addEventListener('click', async () => {
   const url = location.href.split('#')[0];
