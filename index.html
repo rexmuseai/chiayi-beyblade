@@ -92,13 +92,21 @@ if ('serviceWorker' in navigator) {
   .feed-hook{margin-top:7px; font-size:13px; font-weight:700; color:var(--gold); line-height:1.5;}
   .toolbar{background:var(--card); margin-top:10px; padding:10px 12px 11px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
   /* stats */
-  .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:0;}
-  .pill{color:var(--ink); font-weight:700; font-size:13px; white-space:nowrap;}
-  .pill:not(:last-child)::after{content:"・"; color:#a7b2bf;}
-  .pill b{font-family:Archivo,sans-serif; font-weight:900; font-size:1.12em; margin:0 1px;}
+  .stats{display:flex; gap:6px; margin:0;}
+  .pill{flex:1; display:flex; align-items:center; justify-content:center; gap:3px; background:#f2f5f8; color:var(--ink); font-weight:700; font-size:12.5px; white-space:nowrap; padding:7px 2px; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
+  .pill svg{width:14px; height:14px; flex:none;}
+  .pill b{font-family:Archivo,sans-serif; font-weight:900; font-size:15px; margin:0 1px;}
   /* filters */
-  .filters{margin-top:9px; display:flex; flex-direction:column; gap:7px;}
-  .frow{display:flex; gap:6px; flex-wrap:nowrap;}
+  .filterbar{display:flex; gap:6px; margin-top:9px;}
+  .filter-toggle{flex:1; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--dark); color:#fff; border:none; padding:9px 12px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:14.5px; font-weight:900; cursor:pointer; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+  .ft-badge{background:var(--lime); color:#101604; font-style:normal; font-size:12px; font-weight:900; border-radius:999px; padding:1px 8px;}
+  .ft-arrow{font-style:normal; font-size:12px; transition:transform .18s;}
+  .filter-toggle.open .ft-arrow{transform:rotate(180deg);}
+  .filter-clear{background:#edf1f5; color:var(--ink); border:none; padding:9px 14px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:13.5px; font-weight:900; cursor:pointer; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
+  .filters{margin-top:9px; display:flex; flex-direction:column; gap:9px;}
+  .filters[hidden]{display:none;}
+  .flabel{font-size:12px; font-weight:900; letter-spacing:.1em; color:#8a94a1; margin-bottom:4px;}
+  .frow{display:flex; gap:6px; flex-wrap:wrap;}
   .fbtn{background:#edf1f5; color:var(--ink); border:none; padding:6px 10px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:13.5px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .fbtn.on-grade{background:var(--dark); color:#fff; border-color:var(--dark);}
   .fbtn.on-city{background:var(--green-chip); color:#fff; border-color:var(--green-chip);}
@@ -227,10 +235,14 @@ if ('serviceWorker' in navigator) {
 
   <div class="toolbar">
     <div class="stats" id="stats"></div>
-    <div class="filters">
-      <div class="frow" id="dateFilters"></div>
-      <div class="frow" id="gradeFilters"></div>
-      <div class="frow" id="cityFilters"></div>
+    <div class="filterbar">
+      <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">篩選<span class="ft-badge" id="ftBadge" hidden></span><span class="ft-arrow">▾</span></button>
+      <button class="filter-clear" id="filterClear" type="button" hidden>清除全部</button>
+    </div>
+    <div class="filters" id="filterPanel" hidden>
+      <div class="fgroup"><div class="flabel">日期</div><div class="frow" id="dateFilters"></div></div>
+      <div class="fgroup"><div class="flabel">等級</div><div class="frow" id="gradeFilters"></div></div>
+      <div class="fgroup"><div class="flabel">縣市</div><div class="frow" id="cityFilters"></div></div>
     </div>
   </div>
   <section class="next-card" id="nextCard"></section>
@@ -593,7 +605,25 @@ function buildFilters(){
     b.onclick = () => { cityFilter = v; buildFilters(); renderList(new Date()); };
     c.appendChild(b);
   });
+  const activeFilters = (dateFilter !== "全部" ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter !== "全部" ? 1 : 0);
+  const ftBadge = document.getElementById("ftBadge");
+  ftBadge.hidden = activeFilters === 0;
+  ftBadge.textContent = activeFilters;
+  document.getElementById("filterClear").hidden = activeFilters === 0;
 }
+
+const filterPanelEl = document.getElementById("filterPanel");
+const filterToggleEl = document.getElementById("filterToggle");
+filterToggleEl.onclick = () => {
+  const open = filterPanelEl.hidden;
+  filterPanelEl.hidden = !open;
+  filterToggleEl.classList.toggle("open", open);
+  filterToggleEl.setAttribute("aria-expanded", open ? "true" : "false");
+};
+document.getElementById("filterClear").onclick = () => {
+  dateFilter = "全部"; gradeFilter = "全部"; cityFilter = "全部";
+  buildFilters(); renderList(new Date());
+};
 
 function tick(){
   const now = new Date();
