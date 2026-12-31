@@ -37,9 +37,9 @@ if ('serviceWorker' in navigator) {
   .hazard{height:14px; background:repeating-linear-gradient(45deg,#c6f542 0 18px,#101216 18px 36px);}
   .wrap{max-width:920px; margin:0 auto; padding:14px 16px 44px;}
   /* header */
-  header{padding:8px 0 2px;}
+  header{padding:2px 0 0;}
   .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; letter-spacing:.14em; color:var(--green-chip); font-size:clamp(11px,3.2vw,14px);}
-  h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(30px,9vw,58px); line-height:1.08; margin-top:0;}
+  h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(28px,8.2vw,50px); line-height:1.08; margin-top:0;}
   .sub{color:var(--muted); margin-top:4px; font-size:clamp(14px,3.8vw,17px); font-weight:500;}
   .head-bar{display:flex; align-items:center; gap:10px; margin-top:10px; background:var(--card); color:var(--ink); padding:6px 7px 6px 13px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
   .hb-author{font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
@@ -72,21 +72,22 @@ if ('serviceWorker' in navigator) {
   .feed-points{margin-top:6px; font-weight:700; font-size:13.5px; color:#c7cfda; line-height:1.5;}
   .feed-points b{color:#fff;}
   .feed-logo{width:35px; height:35px; object-fit:contain; flex:none; margin-right:2px;}
-  .feed-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px;}
-  .feed-tile{background:var(--dark2); padding:5px 2px 5px; text-align:center; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
-  .feed-tile img{width:24px; height:24px; object-fit:contain; display:block; margin:0 auto 3px;}
-  .feed-tile span{color:#e7edf4; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .feed-feats{display:flex; gap:15px; flex-wrap:wrap; margin-top:9px;}
+  .ff{display:inline-flex; align-items:center; gap:6px; color:#e7edf4; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .ff img{width:19px; height:19px; object-fit:contain;}
   .feed-hook img{width:17px; height:17px; object-fit:contain; vertical-align:-4px; margin-right:4px;}
   .ic{width:1.05em; height:1.05em; vertical-align:-.16em; flex:none;}
   .feed-hook{margin-top:7px; font-size:13px; font-weight:700; color:var(--gold); line-height:1.5;}
+  .toolbar{background:var(--card); margin-top:10px; padding:10px 12px 11px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
   /* stats */
-  .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:10px 0 0;}
-  .pill{background:var(--card); color:var(--ink); font-weight:700; font-size:12.5px; padding:7px 9px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); white-space:nowrap;}
+  .stats{display:flex; gap:6px; flex-wrap:nowrap; margin:0;}
+  .pill{color:var(--ink); font-weight:700; font-size:13px; white-space:nowrap;}
+  .pill:not(:last-child)::after{content:"・"; color:#a7b2bf;}
   .pill b{font-family:Archivo,sans-serif; font-weight:900; font-size:1.12em; margin:0 1px;}
   /* filters */
-  .filters{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+  .filters{margin-top:9px; display:flex; flex-direction:column; gap:7px;}
   .frow{display:flex; gap:6px; flex-wrap:nowrap;}
-  .fbtn{background:var(--card); color:var(--ink); border:1px solid var(--line); padding:7px 11px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:15px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
+  .fbtn{background:#edf1f5; color:var(--ink); border:none; padding:6px 10px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:13.5px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .fbtn.on-grade{background:var(--dark); color:#fff; border-color:var(--dark);}
   .fbtn.on-city{background:var(--green-chip); color:#fff; border-color:var(--green-chip);}
   /* NEXT BATTLE */
@@ -197,7 +198,7 @@ if ('serviceWorker' in navigator) {
   <header>
     <div class="kicker">BEYBLADE X · CHIAYI ARENA</div>
     <h1>嘉義戰鬥陀螺賽事</h1>
-    <div class="sub">嘉義縣市・官方 G 賽與店家自辦賽</div>
+    <div class="sub">全台各地・官方 G 賽與店家自辦賽</div>
     <div class="head-bar"><span class="hb-author"><span class="pen">✎</span>作者 <b>瑞克</b></span><a class="hb-trade" href="https://tinyurl.com/beyblade-trade">⇄ 交易區（會員登入）→</a></div>
   </header>
 
@@ -205,19 +206,18 @@ if ('serviceWorker' in navigator) {
   <div class="feed-hazard"></div><div class="feed-body">
     <div class="feed-top"><img class="feed-logo" src="icons/beyblade.png" alt="戰鬥陀螺"><span class="feed-title"><span class="dot"></span><i style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></i> 交易・約戰區</span><a class="feed-btn" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener">免費加入 →</a></div>
     <div class="feed-points"><b>會員審核制・杜絕詐騙</b>——買賣、競標、約戰都在交易・約戰區，登入才看得到聯絡方式，交易更安心。</div>
-    <div class="feed-tiles"><div class="feed-tile"><img src="icons/cart.png" alt=""><span>二手買賣</span></div><div class="feed-tile"><img src="icons/gavel.png" alt=""><span>競標</span></div><div class="feed-tile"><img src="icons/swords.png" alt=""><span>約戰揪人</span></div><div class="feed-tile"><img src="icons/trophy.png" alt=""><span>積分排行榜</span></div></div>
+    <div class="feed-feats"><span class="ff"><img src="icons/cart.png" alt="">二手買賣</span><span class="ff"><img src="icons/gavel.png" alt="">競標</span><span class="ff"><img src="icons/swords.png" alt="">約戰揪人</span><span class="ff"><img src="icons/trophy.png" alt="">積分排行榜</span></div>
     <div class="feed-hook"><img src="icons/medal.png" alt="">現在加入就是創始會員（金色徽章）</div>
   </div>
 </section>
 
-  <div class="stats" id="stats"></div>
-
-  <div class="filters">
-    <div class="frow" id="gradeFilters"></div>
-    <div class="frow" id="cityFilters"></div>
+  <div class="toolbar">
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <div class="frow" id="gradeFilters"></div>
+      <div class="frow" id="cityFilters"></div>
+    </div>
   </div>
-
-  <div class="next-label">NEXT BATTLE</div>
   <section class="next-card" id="nextCard"></section>
 
   <div id="list"></div>
