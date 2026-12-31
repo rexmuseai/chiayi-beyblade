@@ -406,6 +406,44 @@ function renderNext(now){
     '</div>';
 }
 
+function cleanNotes(e){
+  const raw = (e.notes || "").trim();
+  if (!raw) return "";
+  const parts = raw.split(/[。；;\n]+/).map(x => x.trim()).filter(Boolean);
+  const kept = [];
+  const norm = t => t.replace(/[\s　]/g, "").replace(/[，、：:（）()「」『』・/／+＋]/g, "").replace(/陀螺/g, "").replace(/組隊/g, "").replace(/參賽/g, "").replace(/時間/g, "").replace(/人數/g, "");
+  for (let p of parts){
+    p = p.replace(/[，；;]?\s*來源[:：].*$/, "").trim();
+    p = p.replace(/startsAt[^。；;]*/g, "").replace(/^[，、]+|[，、]+$/g, "").trim();
+    p = p.replace(/capacity/g, "名額");
+    if (!p) continue;
+    if (/^來源[:：]/.test(p)) continue;
+    if (/原始出處以公告內文為準/.test(p)) continue;
+    if (/本次查核|查核（|仍為未舉行場次/.test(p)) continue;
+    if (/^公告日期/.test(p)) continue;
+    if (/報名費/.test(p) && p.length <= 22 && !/禁|限|折|免費賽|流程/.test(p)) continue;
+    const np = norm(p);
+    if (!np) continue;
+    const grams = t => { const g = new Set(); for (let j = 0; j < t.length - 1; j++) g.add(t.slice(j, j + 2)); return g; };
+    const sim = (a, b) => { if (!a.size || !b.size) return 0; let hit = 0; a.forEach(g => { if (b.has(g)) hit++; }); return hit / Math.min(a.size, b.size); };
+    const gp = grams(np);
+    const matchIdx = [];
+    for (let i = 0; i < kept.length; i++){
+      const nk = norm(kept[i]);
+      if (nk === np || nk.includes(np) || np.includes(nk) || sim(gp, grams(nk)) >= 0.8) matchIdx.push(i);
+    }
+    if (matchIdx.length){
+      let best = p;
+      matchIdx.forEach(i => { if (kept[i].length > best.length) best = kept[i]; });
+      kept[matchIdx[0]] = best;
+      for (let j = matchIdx.length - 1; j >= 1; j--) kept.splice(matchIdx[j], 1);
+    }
+    const dup = matchIdx.length > 0;
+    if (!dup) kept.push(p);
+  }
+  return kept.length ? kept.join("。") + "。" : "";
+}
+
 function cardHTML(e, now){
   const s = new Date(e.startsAt);
   const p = parts(s);
@@ -422,7 +460,8 @@ function cardHTML(e, now){
   if (e.format) meta += '<div class="mi"><span class="k">賽制</span><b>' + esc(e.format) + '</b></div>';
   if (e.capacity) meta += '<div class="mi"><span class="k">人數</span><b>上限 ' + esc(e.capacity) + ' 人</b></div>';
   if (e.registration) meta += '<div class="mi"><span class="k">報名</span><b>' + esc(e.registration) + '</b></div>';
-  if (e.notes) meta += '<div class="mi mi-wide"><span class="k">備註</span><span class="nv">' + esc(e.notes) + '</span></div>';
+  const notesTxt = cleanNotes(e);
+  if (notesTxt) meta += '<div class="mi mi-wide"><span class="k">備註</span><span class="nv">' + esc(notesTxt) + '</span></div>';
   const srcLabel = SOURCE_LABELS[e.source] || e.source || "";
   let acts = '<a class="btn btn-map-dark" href="' + esc(mapsUrl(e)) + '" target="_blank" rel="noopener">↗ 地圖導航</a>';
   if (e.bracketUrl) acts += '<a class="btn btn-bracket-c" href="' + esc(e.bracketUrl) + '" target="_blank" rel="noopener">賽程表</a>';
