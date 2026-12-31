@@ -599,8 +599,10 @@ function buildFilters(){
     {label:"G1", value:"G1"},
     {label:"店家自辦", value:"自辦賽"}
   ];
-  const cityOrder = ["嘉義市","嘉義縣"];
-  EVENTS.forEach(e => { if (e.city && !cityOrder.includes(e.city)) cityOrder.push(e.city); });
+  const geoOrder = ["嘉義市","嘉義縣","臺北市","台北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","臺中市","台中市","彰化縣","南投縣","雲林縣","臺南市","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","臺東縣","台東縣","澎湖縣","金門縣","連江縣"];
+  const presentCities = [];
+  EVENTS.forEach(e => { if (e.city && !presentCities.includes(e.city)) presentCities.push(e.city); });
+  const cityOrder = geoOrder.filter(c => presentCities.includes(c)).concat(presentCities.filter(c => !geoOrder.includes(c)));
   const cities = ["全部"].concat(cityOrder);
   const g = document.getElementById("gradeFilters");
   g.innerHTML = "";
