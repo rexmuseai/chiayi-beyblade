@@ -102,6 +102,7 @@ if ('serviceWorker' in navigator) {
   .fbtn{background:#edf1f5; color:var(--ink); border:none; padding:6px 10px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:13.5px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .fbtn.on-grade{background:var(--dark); color:#fff; border-color:var(--dark);}
   .fbtn.on-city{background:var(--green-chip); color:#fff; border-color:var(--green-chip);}
+  .fbtn.on-date{background:var(--dark); color:var(--lime);}
   /* NEXT BATTLE */
   .next-label{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.16em; color:#8a94a1; font-size:clamp(15px,4.2vw,20px); margin-top:20px;}
   .next-card{margin-top:10px; background:var(--dark); color:#fff; clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); overflow:hidden;}
@@ -227,6 +228,7 @@ if ('serviceWorker' in navigator) {
   <div class="toolbar">
     <div class="stats" id="stats"></div>
     <div class="filters">
+      <div class="frow" id="dateFilters"></div>
       <div class="frow" id="gradeFilters"></div>
       <div class="frow" id="cityFilters"></div>
     </div>
@@ -316,6 +318,7 @@ if ('serviceWorker' in navigator) {
 <script>
 const CONT_LABEL = "第一場結束後接著開賽";
 let EVENTS = [];
+let dateFilter = "全部";
 let gradeFilter = "全部";
 let cityFilter = "全部";
 
@@ -509,8 +512,25 @@ function cardHTML(e, now){
     '</div></article>';
 }
 
+function matchDate(e, now){
+  const diff = dayDiff(now, new Date(e.startsAt));
+  if (dateFilter === "今天") return diff === 0;
+  if (dateFilter === "明天") return diff === 1;
+  const dow = new Date(keyToMs(taipeiDateKey(now))).getUTCDay();
+  if (dateFilter === "本週末"){
+    const sat = (6 - dow + 7) % 7;
+    return diff === sat || diff === sat + 1 || (dow === 0 && diff === 0);
+  }
+  if (dateFilter === "下週"){
+    const mon = ((8 - dow) % 7) || 7;
+    return diff >= mon && diff <= mon + 6;
+  }
+  return true;
+}
+
 function renderList(now){
   let vis = sortedEvents(now);
+  if (dateFilter !== "全部") vis = vis.filter(e => matchDate(e, now));
   if (gradeFilter !== "全部") vis = vis.filter(e => gradeCat(e.grade) === gradeFilter);
   if (cityFilter !== "全部") vis = vis.filter(e => e.city === cityFilter);
   const groups = new Map();
@@ -535,6 +555,16 @@ function renderList(now){
 }
 
 function buildFilters(){
+  const dateOpts = ["全部", "今天", "明天", "本週末", "下週"];
+  const df = document.getElementById("dateFilters");
+  df.innerHTML = "";
+  dateOpts.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "fbtn" + (v === dateFilter ? " on-date" : "");
+    b.textContent = v === "全部" ? "全部日期" : v;
+    b.onclick = () => { dateFilter = v; buildFilters(); renderList(new Date()); };
+    df.appendChild(b);
+  });
   const grades = [
     {label:"全部", value:"全部"},
     {label:"G3", value:"G3"},
