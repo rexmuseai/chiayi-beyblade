@@ -227,6 +227,12 @@ if ('serviceWorker' in navigator) {
   .src-link{color:var(--muted); font-size:13.5px; text-decoration:underline; text-underline-offset:3px;}
   .empty{margin-top:24px; text-align:center; color:var(--muted); padding:34px 10px; border:1.5px dashed #c3ccd6; background:rgba(255,255,255,.5); font-size:15px;}
   footer{margin-top:36px; text-align:center; color:var(--muted); font-size:13px; line-height:1.7;}
+  .foot-links{margin-top:10px;}
+  .foot-link{background:none; border:none; font:inherit; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:4px 6px;}
+  .privacy-box{margin:12px auto 0; max-width:640px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--ink); font-size:13px; line-height:1.75; box-shadow:0 1px 3px rgba(16,21,28,.08);}
+  .privacy-box b{display:block; font-size:14px; margin-bottom:6px;}
+  .privacy-box p{margin:0 0 8px;}
+  .privacy-box p:last-child{margin-bottom:0;}
   .err{color:var(--red); text-align:center; margin-top:24px; font-weight:700;}
   /* install bar */
   .install-bar{position:fixed; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:60; background:var(--dark); color:#fff; border-radius:16px; box-shadow:0 12px 32px rgba(10,14,20,.38); display:flex; align-items:center; gap:12px; padding:12px 14px; transform:translateY(140%); opacity:0; transition:transform .38s cubic-bezier(.2,.9,.25,1), opacity .3s; pointer-events:none;}
@@ -283,6 +289,13 @@ if ('serviceWorker' in navigator) {
   <footer>
     本專案由 瑞克（嘉義戰鬥陀螺約戰群）製作與維護<br>
     資料來源：各主辦單位公開公告，實際賽事資訊以主辦單位最新公告為準。
+    <div class="foot-links"><button class="foot-link" id="privacyBtn" type="button" aria-expanded="false">隱私權說明</button></div>
+    <div class="privacy-box" id="privacyBox" hidden>
+      <b>隱私權說明</b>
+      <p>本站使用 Google Analytics（GA4）統計流量，會透過 cookie 收集匿名使用資料，包括瀏覽的頁面、停留時間、裝置與瀏覽器類型、大致地區，以及你從哪個連結進站（例如 LINE、Facebook、Google 搜尋）。頁面上交易區按鈕的點擊次數也會一併統計，用來了解導流效果；這些都是彙總數字，看不到個別訪客是誰。</p>
+      <p>本站不收集姓名、電話、帳號等可直接識別個人的資料，統計資料只用來了解使用情形與改善內容，不會出售給第三方；流量資料由 Google 依其隱私權政策處理。</p>
+      <p>你可以在瀏覽器設定中封鎖或清除 cookie，封鎖後仍可正常瀏覽本站。如對本說明有疑問，歡迎來信：stobearorz@muse.ai</p>
+    </div>
   </footer>
 </div>
 
@@ -770,6 +783,7 @@ addEventListener('scroll', () => {
   requestAnimationFrame(() => { hdr.classList.toggle('compact', scrollY > 56); hdrTick = false; });
 }, { passive: true });
 document.getElementById('miAbout').addEventListener('click', () => { const a = document.getElementById('menuAbout'); a.hidden = !a.hidden; });
+document.getElementById('privacyBtn').addEventListener('click', () => { const b = document.getElementById('privacyBox'); b.hidden = !b.hidden; document.getElementById('privacyBtn').setAttribute('aria-expanded', String(!b.hidden)); });
 document.getElementById('miInstall').addEventListener('click', () => { closeMenu(); if (window.bbxShowInstall) window.bbxShowInstall(); });
 if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) document.getElementById('miInstall').style.display = 'none';
 document.getElementById('miShare').addEventListener('click', async () => {
