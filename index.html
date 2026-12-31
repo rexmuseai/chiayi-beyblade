@@ -9,7 +9,7 @@
 <meta property="og:description" content="嘉義 BEYBLADE X 賽事總整理：官方賽與自辦賽的日期、時間、地點、報名方式，即時更新。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rexmuseai.github.io/chiayi-beyblade/">
-<link rel="icon" type="image/png" href="icons/favicon.png"><rect width='100' height='100' rx='22' fill='%2310151c'/><circle cx='50' cy='50' r='31' fill='none' stroke='%23f5c044' stroke-width='6'/><text x='50' y='67' font-size='46' font-weight='900' font-style='italic' text-anchor='middle' fill='%23f5c044' font-family='Arial'>X</text></svg>">
+<link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#10151c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,17 +38,17 @@ if ('serviceWorker' in navigator) {
   .wrap{max-width:920px; margin:0 auto; padding:14px 16px 44px;}
   /* header */
   header{padding:2px 0 0;}
-  .head-row{display:flex; align-items:center; gap:12px;}
-  .site-logo{width:54px; height:54px; border-radius:13px; flex:none; box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  .head-row{display:flex; align-items:center; gap:8px;}
+  .site-logo{width:48px; height:48px; border-radius:13px; flex:none; box-shadow:0 4px 14px rgba(0,0,0,.35);}
   .head-txt{min-width:0;}
   .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; letter-spacing:.14em; color:var(--green-chip); font-size:clamp(11px,3.2vw,14px);}
-  h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(28px,8.2vw,50px); line-height:1.08; margin-top:0;}
+  h1{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; color:var(--ink); font-size:clamp(24px,6.8vw,48px); line-height:1.08; margin-top:0;}
   .sub{color:var(--muted); margin-top:4px; font-size:clamp(14px,3.8vw,17px); font-weight:500;}
-  .head-bar{display:flex; align-items:center; gap:10px; margin-top:10px; background:var(--card); color:var(--ink); padding:6px 7px 6px 13px; box-shadow:0 1px 3px rgba(16,21,28,.10); clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
-  .hb-author{font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
-  .hb-author .pen{color:var(--lime-dark); font-weight:900; margin-right:6px;}
-  .hb-author b{font-weight:900;}
-  .hb-trade{margin-left:auto; flex:0 0 auto; background:var(--dark); color:var(--lime); font-weight:900; text-decoration:none; padding:8px 13px; font-size:13px; white-space:nowrap; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+  .head-side{margin-left:auto; flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:5px;}
+  .hb-author{font-weight:700; font-size:11.5px; color:var(--mut); white-space:nowrap;}
+  .hb-author .pen{color:var(--lime-dark); font-weight:900; margin-right:4px;}
+  .hb-author b{font-weight:900; color:var(--ink);}
+  .hb-trade{background:var(--dark); color:var(--lime); font-weight:900; text-decoration:none; padding:6px 10px; font-size:11.5px; white-space:nowrap; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
   /* battle feed */
   .feed{margin-top:10px; background:var(--dark); color:#fff; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); overflow:hidden;}
   .feed-hazard{height:4px; background:var(--lime);}
@@ -201,8 +201,8 @@ if ('serviceWorker' in navigator) {
   <header>
     <div class="head-row"><img class="site-logo" src="icons/logo-badge.png" alt="嘉義戰鬥陀螺賽事標誌"><div class="head-txt"><div class="kicker">BEYBLADE X · CHIAYI ARENA</div>
     <h1>嘉義戰鬥陀螺賽事</h1>
-    <div class="sub">全台各地・官方 G 賽與店家自辦賽</div></div></div>
-    <div class="head-bar"><span class="hb-author"><span class="pen">✎</span>作者 <b>瑞克</b></span><a class="hb-trade" href="https://tinyurl.com/beyblade-trade">⇄ 交易區（會員登入）→</a></div>
+    <div class="sub">全台各地・官方 G 賽與店家自辦賽</div></div><div class="head-side"><span class="hb-author"><span class="pen">✎</span>作者 <b>瑞克</b></span><a class="hb-trade" href="https://tinyurl.com/beyblade-trade">交易區登入 →</a></div></div>
+
   </header>
 
   <section class="feed">
