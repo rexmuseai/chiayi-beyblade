@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>賽程表分享｜戰鬥陀螺賽事站</title>
+<meta name="description" content="戰鬥陀螺比賽對戰表唯讀分享頁：即時查看晉級進度與冠軍。作者 瑞克（嘉義戰鬥陀螺約戰群）。">
+<meta property="og:title" content="賽程表分享｜戰鬥陀螺賽事站">
+<meta property="og:description" content="BEYBLADE X 對戰表即時進度（唯讀分享）">
+<meta property="og:image" content="https://rexmuseai.github.io/chiayi-beyblade/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<meta name="theme-color" content="#10151c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,700;1,900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDF1F5; --card:#ffffff; --ink:#10151c; --muted:#66727f; --line:#d9dfe7;
+    --lime:#a3e635; --green:#5da423; --gold:#f5c542; --dark:#12161d; --red:#e5484d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC",system-ui,sans-serif; min-height:100vh;}
+  header{background:var(--dark); color:#fff; padding:14px 16px 12px;}
+  header .kicker{font-family:Archivo,sans-serif; font-style:italic; font-weight:700; font-size:11px; letter-spacing:.14em; color:var(--lime);}
+  header h1{font-size:22px; font-weight:900; margin-top:2px; word-break:break-word;}
+  header .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;}
+  .chip{display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:#262c36; color:#cbd5e1;}
+  .chip.live{background:var(--green); color:#fff;}
+  .chip.done{background:var(--gold); color:#3a2c00;}
+  .updated{font-size:12px; color:#94a3b8;}
+  .champ{margin:14px 16px 0; background:linear-gradient(135deg,#fef3c7,#fde68a); border:2px solid var(--gold); border-radius:14px; padding:14px 16px; text-align:center;}
+  .champ .crown{font-size:26px;}
+  .champ .name{font-size:24px; font-weight:900; margin:2px 0;}
+  .champ .subs{font-size:13px; color:#6b5300; font-weight:700;}
+  .board{display:flex; gap:14px; overflow-x:auto; padding:16px; align-items:flex-start; -webkit-overflow-scrolling:touch;}
+  .round{flex:0 0 218px; display:flex; flex-direction:column; gap:10px;}
+  .round h2{font-size:14px; font-weight:900; color:#fff; background:var(--dark); border-radius:8px; padding:6px 10px; text-align:center;}
+  .match{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  .match .no{font-size:11px; color:var(--muted); font-weight:700; padding:5px 10px 0;}
+  .p{padding:8px 10px; font-size:16px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px; word-break:break-word;}
+  .p + .p{border-top:1px solid var(--line);}
+  .p.win{background:#d9f99d; }
+  .p.lose{color:#9aa7b4;}
+  .p.tbd{color:#9aa7b4; font-weight:500;}
+  .tag{font-size:11px; font-weight:900; color:var(--green); white-space:nowrap;}
+  .third{margin:0 16px 4px;}
+  .third h2{font-size:14px; font-weight:900; color:#fff; background:#7c5e10; border-radius:8px; padding:6px 10px; text-align:center; margin-bottom:10px;}
+  .msg{margin:40px 16px; text-align:center; color:var(--muted); font-size:15px; line-height:1.7;}
+  footer{padding:10px 16px 26px; text-align:center; color:var(--muted); font-size:12px; line-height:1.8;}
+  footer a{color:var(--green); font-weight:700; text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">BEYBLADE X · BRACKET</div>
+  <h1 id="title">賽程表</h1>
+  <div class="meta">
+    <span class="chip" id="dateChip" style="display:none"></span>
+    <span class="chip live" id="statusChip">載入中</span>
+    <span class="updated" id="updatedAt"></span>
+  </div>
+</header>
+
+<div id="champSlot"></div>
+<main id="main"><div class="msg">載入對戰表中…</div></main>
+<div id="thirdSlot" class="third"></div>
+
+<footer>
+  唯讀分享頁，比賽進行中約每分鐘自動更新。<br>
+  <a href="https://rexmuseai.github.io/chiayi-beyblade/">戰鬥陀螺賽事站</a> ｜ 作者 瑞克（嘉義戰鬥陀螺約戰群）
+</footer>
+
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var main = document.getElementById('main');
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function playerRow(name, winnerName, isByeSlot){
+    if (name == null || name === '') {
+      return '<div class="p tbd">' + (isByeSlot ? '輪空' : '待定') + '</div>';
+    }
+    var cls = 'p', tag = '';
+    if (winnerName) {
+      if (name === winnerName) { cls += ' win'; tag = '<span class="tag">勝</span>'; }
+      else { cls += ' lose'; }
+    }
+    return '<div class="' + cls + '"><span>' + esc(name) + '</span>' + tag + '</div>';
+  }
+  function matchCard(m){
+    var byeTag = m.bye ? ' · 輪空晉級' : '';
+    return '<div class="match"><div class="no">第 ' + esc(m.n) + ' 場' + byeTag + '</div>'
+      + playerRow(m.p1, m.winner, false)
+      + playerRow(m.p2, m.winner, !!m.bye)
+      + '</div>';
+  }
+  function render(d){
+    document.getElementById('title').textContent = d.name || '賽程表';
+    document.title = (d.name || '賽程表') + '｜戰鬥陀螺賽事站';
+    var dc = document.getElementById('dateChip');
+    if (d.date) { dc.style.display = ''; dc.textContent = d.date; } else { dc.style.display = 'none'; }
+    var sc = document.getElementById('statusChip');
+    if (d.status === 'finished') { sc.className = 'chip done'; sc.textContent = '已完賽'; }
+    else { sc.className = 'chip live'; sc.textContent = '進行中'; }
+    if (d.updatedAt) {
+      var t = new Date(d.updatedAt);
+      document.getElementById('updatedAt').textContent = '更新於 ' + t.toLocaleTimeString('zh-TW', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    }
+    var champ = document.getElementById('champSlot');
+    if (d.champion) {
+      var subs = [];
+      if (d.runnerUp) subs.push('亞軍：' + esc(d.runnerUp));
+      if (d.third) subs.push('季軍：' + esc(d.third));
+      champ.innerHTML = '<div class="champ"><div class="crown">🏆</div><div>冠軍</div><div class="name">' + esc(d.champion) + '</div>'
+        + (subs.length ? '<div class="subs">' + subs.join(' ｜ ') + '</div>' : '') + '</div>';
+    } else { champ.innerHTML = ''; }
+    var html = '<div class="board">';
+    (d.rounds || []).forEach(function(r){
+      html += '<section class="round"><h2>' + esc(r.name) + '</h2>';
+      (r.matches || []).forEach(function(m){ html += matchCard(m); });
+      html += '</section>';
+    });
+    html += '</div>';
+    main.innerHTML = html;
+    var third = document.getElementById('thirdSlot');
+    if (d.thirdPlace) {
+      third.innerHTML = '<h2>季軍賽</h2>' + matchCard(Object.assign({n:'季'}, d.thirdPlace));
+    } else { third.innerHTML = ''; }
+  }
+  function load(){
+    if (!/^[A-Za-z0-9_-]{4,64}$/.test(id)) {
+      main.innerHTML = '<div class="msg">連結不正確。<br>請向主辦確認分享連結。</div>';
+      return;
+    }
+    fetch('../brackets/' + encodeURIComponent(id) + '.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('nf'); return r.json(); })
+      .then(render)
+      .catch(function(){
+        main.innerHTML = '<div class="msg">這個分享已經結束，或連結不正確。<br>請向主辦確認。</div>';
+        document.getElementById('statusChip').style.display = 'none';
+      });
+  }
+  load();
+  setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>
