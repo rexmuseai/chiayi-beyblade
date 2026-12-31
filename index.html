@@ -65,7 +65,7 @@ if ('serviceWorker' in navigator) {
   .feed-top{display:flex; align-items:center; gap:9px; flex-wrap:nowrap;}
   .feed-title{font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:clamp(16px,4.8vw,20px); color:#fff; white-space:nowrap;}
   .feed-title i{color:var(--gold); font-style:normal;}
-  .feed-title .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#4ade80; margin-right:7px; vertical-align:2px; animation:blink 1.6s steps(2) infinite;}
+  .feed-title .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#4ade80; margin-right:7px; vertical-align:2px; animation:blink 1s ease-in-out infinite;}
   .feed-status{margin-top:7px; font-weight:700; font-size:13px; color:#9aa7b8; line-height:1.45;}
   .feed-status b{color:var(--lime); font-family:Archivo,sans-serif; font-size:1.15em;}
   .feed-status .dim{color:#5f6d7d;}
@@ -149,7 +149,7 @@ if ('serviceWorker' in navigator) {
   .nx-filtered{font-size:11px; font-weight:900; letter-spacing:.06em; color:var(--lime); border:1px solid rgba(190,242,100,.55); padding:2px 7px; white-space:nowrap;}
   .more-btn{width:100%; margin-top:10px; background:var(--dark); color:#fff; border:none; padding:13px 12px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; font-size:15px; cursor:pointer; clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);}
   .nx-tagrow{display:flex; align-items:center; gap:8px;}
-  .nx-tagdot{width:8px; height:8px; border-radius:50%; background:#4ade80; animation:blink 1.6s steps(2) infinite;}
+  .nx-tagdot{width:8px; height:8px; border-radius:50%; background:#4ade80; animation:blink 1s ease-in-out infinite;}
   .nx-tagtxt{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.14em; color:var(--lime); font-size:15px;}
   .nx-tagrow .badge{margin-left:auto; font-size:13.5px; padding:6px 12px;}
   .nx-hero{display:flex; gap:12px; margin-top:12px; align-items:stretch;}
@@ -187,8 +187,8 @@ if ('serviceWorker' in navigator) {
   .db-sub{color:var(--muted); font-size:12px; margin-top:7px; font-weight:500; line-height:1.4; white-space:nowrap;}
   .card-head{flex:1; min-width:0;}
   .card-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
-  .live-badge{background:var(--red); color:#fff; font-weight:900; font-size:12px; padding:4px 10px; white-space:nowrap; animation:blink 1.2s steps(2) infinite; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
-  @keyframes blink{50%{opacity:.55;}}
+  .live-badge{background:var(--red); color:#fff; font-weight:900; font-size:12px; padding:4px 10px; white-space:nowrap; animation:blink 0.8s ease-in-out infinite; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
   .cont-tag{color:var(--red); font-weight:900; font-size:13.5px;}
   .ctime{color:var(--muted); font-weight:700; font-size:14px;}
   .card-title{font-weight:900; font-size:clamp(17.5px,5vw,21px); margin-top:9px; line-height:1.35;}
