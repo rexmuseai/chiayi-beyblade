@@ -146,6 +146,7 @@ if ('serviceWorker' in navigator) {
   .nx-src{margin-top:16px; font-size:13px;}
   .nx-src a{color:#8a94a1; text-decoration:underline; text-underline-offset:3px;}
   .nx-none{font-weight:900; font-size:20px; padding:6px 0 2px;}
+  .nx-filtered{font-size:11px; font-weight:900; letter-spacing:.06em; color:var(--lime); border:1px solid rgba(190,242,100,.55); padding:2px 7px; white-space:nowrap;}
   .nx-tagrow{display:flex; align-items:center; gap:8px;}
   .nx-tagdot{width:8px; height:8px; border-radius:50%; background:#4ade80; animation:blink 1.6s steps(2) infinite;}
   .nx-tagtxt{font-family:Archivo,sans-serif; font-style:italic; font-weight:900; letter-spacing:.14em; color:var(--lime); font-size:15px;}
@@ -389,9 +390,22 @@ function isVisible(e, now){
 function sortedEvents(now){
   return EVENTS.filter(e => isVisible(e, now)).slice().sort((a,b) => new Date(a.startsAt) - new Date(b.startsAt));
 }
-function nextBattle(now){
-  return EVENTS.filter(e => !isContinuation(e) && new Date(e.startsAt) > now)
+function nextBattle(now, pool){
+  return (pool || EVENTS).filter(e => !isContinuation(e) && new Date(e.startsAt) > now)
     .sort((a,b) => new Date(a.startsAt) - new Date(b.startsAt))[0] || null;
+}
+
+function filtersActive(){
+  return !!(pickedDate || dateFilter !== "全部" || gradeFilter !== "全部" || cityFilter !== "全部");
+}
+
+function filteredEvents(now){
+  let vis = sortedEvents(now);
+  if (pickedDate) vis = vis.filter(e => taipeiDateKey(new Date(e.startsAt)) === pickedDate);
+  else if (dateFilter !== "全部") vis = vis.filter(e => matchDate(e, now));
+  if (gradeFilter !== "全部") vis = vis.filter(e => gradeCat(e.grade) === gradeFilter);
+  if (cityFilter !== "全部") vis = vis.filter(e => e.city === cityFilter);
+  return vis;
 }
 
 function renderStats(now){
@@ -405,10 +419,11 @@ function renderStats(now){
 }
 
 function renderNext(now){
-  const nx = nextBattle(now);
+  const active = filtersActive();
+  const nx = nextBattle(now, active ? filteredEvents(now) : null);
   const card = document.getElementById("nextCard");
   if (!nx){
-    card.innerHTML = '<div class="nx-hazard"></div><div class="nx-body"><div class="nx-none">目前沒有即將開始的比賽</div></div>';
+    card.innerHTML = '<div class="nx-hazard"></div><div class="nx-body"><div class="nx-none">' + (active ? "目前沒有符合篩選條件的比賽" : "目前沒有即將開始的比賽") + '</div></div>';
     return;
   }
   const s = new Date(nx.startsAt);
@@ -434,7 +449,7 @@ function renderNext(now){
   const srcLabel = SOURCE_LABELS[nx.source] || nx.source || "";
   card.innerHTML =
     '<div class="nx-hazard"></div><div class="nx-body">' +
-    '<div class="nx-tagrow"><span class="nx-tagdot"></span><span class="nx-tagtxt">NEXT BATTLE</span>' +
+    '<div class="nx-tagrow"><span class="nx-tagdot"></span><span class="nx-tagtxt">NEXT BATTLE</span>' + (active ? '<span class="nx-filtered">依篩選</span>' : '') +
     '<span class="badge ' + badgeClass(nx.grade) + '">' + badgeTxt + '</span></div>' +
     '<div class="nx-hero"><div class="nx-hdate"><div class="nx-d1">' + mNum + '月' + dNum + '日（' + esc(p.weekday) + '）<span class="nx-rel3">' + esc(rel) + '</span></div>' +
     '<div class="nx-d2">' + fmtTime(s) + '</div></div>' +
@@ -547,11 +562,7 @@ function matchDate(e, now){
 }
 
 function renderList(now){
-  let vis = sortedEvents(now);
-  if (pickedDate) vis = vis.filter(e => taipeiDateKey(new Date(e.startsAt)) === pickedDate);
-  else if (dateFilter !== "全部") vis = vis.filter(e => matchDate(e, now));
-  if (gradeFilter !== "全部") vis = vis.filter(e => gradeCat(e.grade) === gradeFilter);
-  if (cityFilter !== "全部") vis = vis.filter(e => e.city === cityFilter);
+  const vis = filteredEvents(now);
   const groups = new Map();
   vis.forEach(e => {
     const k = taipeiDateKey(new Date(e.startsAt));
@@ -581,7 +592,7 @@ function buildFilters(){
     const b = document.createElement("button");
     b.className = "fbtn" + (v === dateFilter && !pickedDate ? " on-date" : "");
     b.textContent = v === "全部" ? "全部日期" : v;
-    b.onclick = () => { dateFilter = v; pickedDate = ""; buildFilters(); renderList(new Date()); };
+    b.onclick = () => { dateFilter = v; pickedDate = ""; buildFilters(); renderNext(new Date()); renderList(new Date()); };
     df.appendChild(b);
   });
   const dpick = document.getElementById("datePick");
@@ -591,7 +602,7 @@ function buildFilters(){
   let maxKey = "";
   EVENTS.forEach(e => { const k = taipeiDateKey(new Date(e.startsAt)); if (k > maxKey) maxKey = k; });
   if (maxKey) dpick.max = maxKey;
-  dpick.onchange = () => { pickedDate = dpick.value; buildFilters(); renderList(new Date()); };
+  dpick.onchange = () => { pickedDate = dpick.value; buildFilters(); renderNext(new Date()); renderList(new Date()); };
   const grades = [
     {label:"全部", value:"全部"},
     {label:"G3", value:"G3"},
@@ -610,7 +621,7 @@ function buildFilters(){
     const b = document.createElement("button");
     b.className = "fbtn" + (o.value === gradeFilter ? " on-grade" : "");
     b.textContent = o.label;
-    b.onclick = () => { gradeFilter = o.value; buildFilters(); renderList(new Date()); };
+    b.onclick = () => { gradeFilter = o.value; buildFilters(); renderNext(new Date()); renderList(new Date()); };
     g.appendChild(b);
   });
   const c = document.getElementById("cityFilters");
@@ -619,7 +630,7 @@ function buildFilters(){
     const b = document.createElement("button");
     b.className = "fbtn" + (v === cityFilter ? " on-city" : "");
     b.textContent = v;
-    b.onclick = () => { cityFilter = v; buildFilters(); renderList(new Date()); };
+    b.onclick = () => { cityFilter = v; buildFilters(); renderNext(new Date()); renderList(new Date()); };
     c.appendChild(b);
   });
   const activeFilters = (dateFilter !== "全部" || pickedDate ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter !== "全部" ? 1 : 0);
@@ -639,7 +650,7 @@ filterToggleEl.onclick = () => {
 };
 document.getElementById("filterClear").onclick = () => {
   dateFilter = "全部"; pickedDate = ""; gradeFilter = "全部"; cityFilter = "全部";
-  buildFilters(); renderList(new Date());
+  buildFilters(); renderNext(new Date()); renderList(new Date());
 };
 
 function tick(){
