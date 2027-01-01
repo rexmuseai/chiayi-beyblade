@@ -246,6 +246,12 @@ if ('serviceWorker' in navigator) {
   .install-bar .ib-btn{flex:0 0 auto; background:var(--gold); color:#181206; border:none; font-weight:900; font-size:14.5px; padding:10px 16px; border-radius:11px; cursor:pointer; font-family:inherit;}
   .install-bar .ib-close{flex:0 0 auto; background:none; border:none; color:#8b96a3; font-size:19px; line-height:1; padding:6px 2px 6px 6px; cursor:pointer;}
   body.bar-on{padding-bottom:96px;}
+  /* top fab */
+  .top-fab{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:55; width:54px; height:54px; border-radius:50%; border:none; background:var(--green); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 24px rgba(10,14,20,.35); font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-weight:900; opacity:0; transform:translateY(14px); pointer-events:none; transition:opacity .3s, transform .3s;}
+  .top-fab.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+  .top-fab:active{transform:scale(.94);}
+  .top-fab svg{width:17px; height:17px; display:block;}
+  .top-fab .tf-tx{font-size:11px; letter-spacing:.08em; line-height:1; margin-top:1px;}
 </style>
 </head>
 <body>
@@ -308,6 +314,7 @@ if ('serviceWorker' in navigator) {
   <button class="ib-btn" id="installBtn" style="display:none">安裝</button>
   <button class="ib-close" id="installClose" aria-label="關閉">✕</button>
 </div>
+<button class="top-fab" id="topFab" type="button" aria-label="回到最上方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span class="tf-tx">TOP</span></button>
 <script>
 (function () {
   var bar = document.getElementById('installBar');
@@ -784,6 +791,14 @@ addEventListener('scroll', () => {
 }, { passive: true });
 document.getElementById('miAbout').addEventListener('click', () => { const a = document.getElementById('menuAbout'); a.hidden = !a.hidden; });
 document.getElementById('privacyBtn').addEventListener('click', () => { const b = document.getElementById('privacyBox'); b.hidden = !b.hidden; document.getElementById('privacyBtn').setAttribute('aria-expanded', String(!b.hidden)); });
+const topFab = document.getElementById('topFab');
+let fabTick = false;
+addEventListener('scroll', () => {
+  if (fabTick) return;
+  fabTick = true;
+  requestAnimationFrame(() => { topFab.classList.toggle('show', scrollY > 400); fabTick = false; });
+}, { passive: true });
+topFab.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('miInstall').addEventListener('click', () => { closeMenu(); if (window.bbxShowInstall) window.bbxShowInstall(); });
 if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) document.getElementById('miInstall').style.display = 'none';
 document.getElementById('miShare').addEventListener('click', async () => {
