@@ -88,6 +88,28 @@
   "venue": "嘉義市西區姜文鎮安宮對面倉庫"
  },
  {
+  "address": "嘉義市西區姜文鎮安宮對面倉庫",
+  "bracketUrl": null,
+  "capacity": 48,
+  "city": "嘉義市",
+  "district": "西區",
+  "endsAt": null,
+  "fee": "200元",
+  "format": null,
+  "grade": "自辦賽",
+  "id": 871,
+  "notes": "報到時間 20:30，16人即開賽。禁用 MT軸、MN軸、RA軸。線上接龍報名。",
+  "prizes": "冠軍：BX-53極限衝擊對戰組；亞軍：CX-00紅戰神伏特；依現場實際報到人數新增季軍、殿軍獎品",
+  "registerUrl": null,
+  "registration": "線上接龍報名",
+  "source": "other",
+  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
+  "startsAt": "2027-01-01T21:00:00+08:00",
+  "startsLabel": null,
+  "title": "興達姜文陀螺盃賽事（第一場）",
+  "venue": "姜文鎮安宮對面倉庫"
+ },
+ {
   "address": "桃園市桃園區延平路43號",
   "bracketUrl": null,
   "capacity": 32,
@@ -130,6 +152,28 @@
   "startsLabel": "報到 22:00，開賽 22:10",
   "title": "興達姜文陀螺盃｜新年第一戰（第二場）",
   "venue": "嘉義市西區姜文鎮安宮對面倉庫"
+ },
+ {
+  "address": "嘉義市西區姜文鎮安宮對面倉庫",
+  "bracketUrl": null,
+  "capacity": 48,
+  "city": "嘉義市",
+  "district": "西區",
+  "endsAt": null,
+  "fee": "150元",
+  "format": null,
+  "grade": "自辦賽",
+  "id": 872,
+  "notes": "報到時間 22:00，16人即開賽。禁用 MT軸、MN軸、RA軸。線上接龍報名。",
+  "prizes": "冠軍：BX-53極限衝擊對戰組；依現場實際報到人數新增亞軍、季軍獎品",
+  "registerUrl": null,
+  "registration": "線上接龍報名",
+  "source": "other",
+  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
+  "startsAt": "2027-01-01T22:10:00+08:00",
+  "startsLabel": null,
+  "title": "興達姜文陀螺盃賽事（第二場）",
+  "venue": "姜文鎮安宮對面倉庫"
  },
  {
   "address": null,
@@ -3882,7 +3926,7 @@
   "format": "雙人組隊・7分制單淘汰賽",
   "grade": "店家自辦",
   "id": 3,
-  "notes": "報到 14:00–14:40，15:00 開戰；24 隊開戰、32 隊滿額；雙人組隊，每隊共同準備 3 顆陀螺，兩位選手輪流出戰、共享積分，每三回合可重新調整陀螺順序 報到14:00～14:40，15:00開戰；",
+  "notes": "報到 14:00–14:40，15:00 開戰；24 隊開戰、32 隊滿額；雙人組隊，每隊共同準備 3 顆陀螺，兩位選手輪流出戰、共享積分，每三回合可重新調整陀螺順序",
   "prizes": "UX-00 空力天馬焰紅限定、CX-00 戰神伏特槍鐵灰限定、CX-00 龍王閃擊黑金限定（冠軍獎品）",
   "registerUrl": null,
   "registration": "QR Code 報名",
@@ -9262,11 +9306,11 @@
   "venue": "福盛泰玩具行"
  },
  {
-  "address": null,
+  "address": "嘉義市西區中正路433號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": null,
+  "district": "西區",
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -11792,7 +11836,7 @@
   "venue": "友得玩玩具行"
  },
  {
-  "address": null,
+  "address": "嘉義市西區健康十街297號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -12100,7 +12144,7 @@
   "venue": "友得玩玩具行"
  },
  {
-  "address": null,
+  "address": "嘉義市西區健康十街297號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -12298,11 +12342,11 @@
   "venue": "秘密積地"
  },
  {
-  "address": null,
+  "address": "嘉義市西區中正路433號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": null,
+  "district": "西區",
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -17006,11 +17050,11 @@
   "venue": "秘密積地"
  },
  {
-  "address": null,
+  "address": "嘉義市西區中正路433號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": null,
+  "district": "西區",
   "endsAt": null,
   "fee": null,
   "format": "公開組",
