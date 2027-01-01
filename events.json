@@ -1,27 +1,5 @@
 [
  {
-  "address": "新北市板橋區民生路三段147號",
-  "bracketUrl": null,
-  "capacity": 32,
-  "city": "新北市",
-  "district": "板橋區",
-  "endsAt": null,
-  "fee": "300 元／人",
-  "format": null,
-  "grade": "自辦賽",
-  "id": 543,
-  "notes": "2027新年第一場元旦盃；後續 20:00、21:00、22:00、23:00 現場有人就持續加賽（例行賽接力）。需使用官方販售正版陀螺。",
-  "prizes": "依人數解鎖：8人藍武神；16人 CX-20＋藍武神；24人 CX-20×2＋藍武神；32人 CX-20×2＋藍武神×2",
-  "registerUrl": "https://banqiao-blade-battleground.lovable.app/events",
-  "registration": "官網報名",
-  "source": "other",
-  "sourceUrl": "https://facebook.com/groups/142568699573430/permalink/2682560778907530/",
-  "startsAt": "2027-01-01T19:00:00+08:00",
-  "startsLabel": null,
-  "title": "小楊陀｜元旦盃",
-  "venue": "小楊陀"
- },
- {
   "address": "新北市汐止區福德一路210號2樓",
   "bracketUrl": null,
   "capacity": null,
