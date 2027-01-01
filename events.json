@@ -7392,11 +7392,11 @@
   "venue": "老虎歡樂世界中原店"
  },
  {
-  "address": "嘉義市西區中正路433號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": "西區",
+  "district": null,
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -7410,7 +7410,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-23T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發 G3 公開組",
+  "title": "興義發｜戰鬥陀螺 G3 公開組",
   "venue": "興義發"
  },
  {
@@ -12386,11 +12386,11 @@
   "venue": "秘密積地"
  },
  {
-  "address": "嘉義市西區中正路433號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": "西區",
+  "district": null,
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -12404,7 +12404,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-13T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發 G3 公開組",
+  "title": "興義發｜戰鬥陀螺 G3 公開組",
   "venue": "興義發"
  },
  {
@@ -17094,11 +17094,11 @@
   "venue": "秘密積地"
  },
  {
-  "address": "嘉義市西區中正路433號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": "西區",
+  "district": null,
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -17112,7 +17112,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-27T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發 G3 公開組",
+  "title": "興義發｜戰鬥陀螺 G3 公開組",
   "venue": "興義發"
  },
  {
