@@ -506,6 +506,28 @@
   "venue": "夾樂福 中山店"
  },
  {
+  "address": "新北市汐止區福德一路210號2樓（彩券行二樓）",
+  "bracketUrl": null,
+  "capacity": 32,
+  "city": "新北市",
+  "district": "汐止區",
+  "endsAt": null,
+  "fee": "300 元",
+  "format": "單淘汰 3on3，6 分制",
+  "grade": "自辦賽",
+  "id": 873,
+  "notes": "8 人開賽，32 人額滿。報名費現場繳交，限使用正版陀螺及零件。影分身之術 +200 元，每人限一隻，開賽前召喚。兩場皆使用標準盤，17 人以上開 2 盤。請準時報到並出示報到 QR Code，逾時視同棄權。開賽前 2 小時未達開賽人數則不開賽。",
+  "prizes": "按名次挑選，滿額自動升級：8人開賽 冠軍 CX-20 改造套裝 C、亞軍 BX-28 旋風發射器 白；滿16人 季軍加 UX-01 蒼龍爆刃；滿24人 亞軍升級 UX-00 榮耀戰神 LF 金屬塗裝：藍；滿32人 亞軍 CX-20 改造套裝 C、季軍 UX-00 榮耀戰神 LF",
+  "registerUrl": "https://overspeed-bx.web.app",
+  "registration": "線上報名",
+  "source": "other",
+  "sourceUrl": "https://facebook.com/groups/142568699573430/permalink/2684481042048837/",
+  "startsAt": "2027-01-02T14:00:00+08:00",
+  "startsLabel": "13:30 報到，14:00 開賽",
+  "title": "超速度六分交流賽 Vol.2（第一場）",
+  "venue": "超速度（彩券行二樓）"
+ },
+ {
   "address": "桃園市蘆竹區忠孝西路51號3樓",
   "bracketUrl": null,
   "capacity": null,
@@ -702,6 +724,28 @@
   "startsLabel": "報到 15:30，開賽 16:00",
   "title": "韭菜盃（第二場）－枝枝手工包皮",
   "venue": "枝枝手工水餃"
+ },
+ {
+  "address": "新北市汐止區福德一路210號2樓（彩券行二樓）",
+  "bracketUrl": null,
+  "capacity": 32,
+  "city": "新北市",
+  "district": "汐止區",
+  "endsAt": null,
+  "fee": "300 元",
+  "format": "單淘汰 3on3，6 分制",
+  "grade": "自辦賽",
+  "id": 874,
+  "notes": "8 人開賽，32 人額滿。報名費現場繳交，限使用正版陀螺及零件。影分身之術 +200 元，每人限一隻，開賽前召喚。兩場皆使用標準盤，17 人以上開 2 盤。請準時報到並出示報到 QR Code，逾時視同棄權。開賽前 2 小時未達開賽人數則不開賽。",
+  "prizes": "按名次挑選，滿額自動升級：8人開賽 冠軍 CX-20 改造套裝 C、亞軍 BX-28 旋風發射器 白；滿16人 亞軍美版颶風恩利爾、季軍美版怒吼金剛；滿24人 亞軍美版鱷魚粉碎 Bite Croc 2-60Q；滿32人 亞軍 CX-20 改造套裝 C、季軍金邪神上蓋（純上蓋）",
+  "registerUrl": "https://overspeed-bx.web.app",
+  "registration": "線上報名",
+  "source": "other",
+  "sourceUrl": "https://facebook.com/groups/142568699573430/permalink/2684481042048837/",
+  "startsAt": "2027-01-02T16:30:00+08:00",
+  "startsLabel": "16:00 報到，16:30 開賽",
+  "title": "超速度六分交流賽 Vol.3（第二場）",
+  "venue": "超速度（彩券行二樓）"
  },
  {
   "address": "臺南市裕文路39號",
@@ -3904,7 +3948,7 @@
   "format": "雙人組隊・7分制單淘汰賽",
   "grade": "店家自辦",
   "id": 3,
-  "notes": "報到 14:00–14:40，15:00 開戰；24 隊開戰、32 隊滿額；雙人組隊，每隊共同準備 3 顆陀螺，兩位選手輪流出戰、共享積分，每三回合可重新調整陀螺順序",
+  "notes": "報到 14:00–14:40，15:00 開戰；24 隊開戰、32 隊滿額；雙人組隊，每隊共同準備 3 顆陀螺，兩位選手輪流出戰、共享積分，每三回合可重新調整陀螺順序 報到 14:00～14:40，15:00 開戰；雙人組隊，每隊共同準備3顆陀螺，兩位選手輪流出戰、共享積分；24隊開戰、32隊滿額（capacity 以隊數計）",
   "prizes": "UX-00 空力天馬焰紅限定、CX-00 戰神伏特槍鐵灰限定、CX-00 龍王閃擊黑金限定（冠軍獎品）",
   "registerUrl": null,
   "registration": "QR Code 報名",
@@ -7344,7 +7388,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-23T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發｜戰鬥陀螺 G3 公開組",
+  "title": "興義發｜G3 公開組",
   "venue": "興義發"
  },
  {
@@ -12338,7 +12382,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-13T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發｜戰鬥陀螺 G3 公開組",
+  "title": "興義發｜G3 公開組",
   "venue": "興義發"
  },
  {
@@ -17046,7 +17090,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-27T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發｜戰鬥陀螺 G3 公開組",
+  "title": "興義發｜G3 公開組",
   "venue": "興義發"
  },
  {
