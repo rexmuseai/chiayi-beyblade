@@ -31,6 +31,15 @@
       link_url: a.href
     });
   });
+  // 贊助按鈕點擊（頁尾 Portaly 連結）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="portaly.cc"]');
+    if (!a) return;
+    gtag('event', 'sponsor_click', {
+      link_text: (a.textContent || '').trim(),
+      link_url: a.href
+    });
+  });
 </script>
 <meta name="theme-color" content="#10151c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -254,6 +263,12 @@ if ('serviceWorker' in navigator) {
   .foot-visitors{margin-top:8px; font-size:13px; color:var(--muted); font-weight:500;}
   .foot-visitors[hidden]{display:none;}
   .foot-visitors b{color:var(--ink); font-weight:700; font-family:Archivo,"Noto Sans TC",sans-serif;}
+  /* sponsor button (頁尾贊助) */
+  .foot-sponsor{margin-top:14px;}
+  .sponsor-btn{display:inline-flex; align-items:center; gap:7px; padding:9px 18px; border:1.5px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font-size:14px; font-weight:700; text-decoration:none; box-shadow:0 1px 3px rgba(16,21,28,.08);}
+  .sponsor-btn svg{width:16px; height:16px; color:#e0567a; flex:none;}
+  .sponsor-btn:active{transform:scale(.98);}
+  .sponsor-note{margin-top:7px; font-size:12.5px; color:var(--muted);}
   .foot-links{margin-top:10px;}
   .foot-link{background:none; border:none; font:inherit; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:4px 6px;}
   .privacy-box{margin:12px auto 0; max-width:640px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--ink); font-size:13px; line-height:1.75; box-shadow:0 1px 3px rgba(16,21,28,.08);}
@@ -338,6 +353,7 @@ if ('serviceWorker' in navigator) {
     本專案由 瑞克（嘉義戰鬥陀螺約戰群）製作與維護<br>
     資料來源：各主辦單位公開公告，實際賽事資訊以主辦單位最新公告為準。
     <div class="foot-visitors" id="footVisitors" hidden>今日訪客 <b id="todayUv">–</b> 人・累計訪客 <b id="totalUv">–</b> 人</div>
+    <div class="foot-sponsor"><a class="sponsor-btn" href="https://portaly.cc/rexmuseai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>贊助賽事站</a><div class="sponsor-note">喜歡這個站？請作者喝杯咖啡，支持持續更新</div></div>
     <div class="foot-links"><button class="foot-link" id="privacyBtn" type="button" aria-expanded="false">隱私權說明</button></div>
     <div class="privacy-box" id="privacyBox" hidden>
       <b>隱私權說明</b>
@@ -897,6 +913,7 @@ function loadBattles(){
 }
 /* 更新日誌資料（新改版往最上面加一筆） */
 const UPDATES = [
+  { date: "2027/01/01", text: "頁尾新增「贊助賽事站」按鈕，謝謝大家的支持" },
   { date: "2027/01/01", text: "訪客數改到頁首標題旁邊，看今日與累計更方便" },
   { date: "2027/01/01", text: "新增訪客數顯示：頁尾看得到今日與累計訪客" },
   { date: "2027/01/01", text: "上方統計數字改成翻頁動畫，數字更新時會翻給你看" },
