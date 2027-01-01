@@ -250,10 +250,11 @@ if ('serviceWorker' in navigator) {
   .live-dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:none; animation:livePulse 2s ease-in-out infinite;}
   @keyframes livePulse{0%,100%{opacity:1} 50%{opacity:.35}}
   @media (prefers-reduced-motion: reduce){ .live-dot{animation:none;} }
-  /* footer visitors (B: 今日/累計) */
-  .foot-visitors{margin-top:10px; font-size:13px; color:var(--muted);}
-  .foot-visitors[hidden]{display:none;}
-  .foot-visitors b{color:var(--ink); font-weight:700; font-family:Archivo,"Noto Sans TC",sans-serif;}
+  /* head visitors (B: 今日/累計，標題下方) */
+  .head-visitors{margin-top:3px; font-size:12.5px; color:var(--muted); font-weight:500;}
+  .head-visitors[hidden]{display:none;}
+  .head-visitors b{color:var(--ink); font-weight:700; font-family:Archivo,"Noto Sans TC",sans-serif;}
+  header.compact .head-visitors{display:none;}
   .foot-links{margin-top:10px;}
   .foot-link{background:none; border:none; font:inherit; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:4px 6px;}
   .privacy-box{margin:12px auto 0; max-width:640px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--ink); font-size:13px; line-height:1.75; box-shadow:0 1px 3px rgba(16,21,28,.08);}
@@ -311,7 +312,7 @@ if ('serviceWorker' in navigator) {
   <header>
     <div class="head-row"><img class="site-logo" src="icons/logo-badge.png" alt="戰鬥陀螺賽事站標誌"><div class="head-txt"><div class="kicker">BEYBLADE X · ARENA</div>
     <h1>戰鬥陀螺賽事站</h1>
-    <div class="sub">全台各地・官方 G 賽與店家自辦賽</div></div><div class="menu-wrap"><button class="menu-btn" id="menuBtn" type="button" aria-label="選單" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="menu-pop" id="menuPop" hidden><a class="mi" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>交易區（會員登入）</a><a class="mi" href="mailto:stobearorz@muse.ai?subject=%5B%E6%88%B0%E9%AC%A5%E9%99%80%E8%9E%BA%E8%B3%BD%E4%BA%8B%E7%AB%99%5D%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>聯絡信箱</a><button class="mi" id="miShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span id="miShareTx">分享本站</span></button><button class="mi" id="miInstall" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>加入主畫面</button><button class="mi" id="miUpdates" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>更新日誌</button><button class="mi" id="miAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>關於本站</button><div class="menu-about" id="menuAbout" hidden>作者 <b>瑞克</b>（嘉義戰鬥陀螺約戰群）製作與維護。賽事資料來源：各主辦單位公告、店家社群與 LINE 群組整理，即時更新。<br>聯絡信箱：stobearorz@muse.ai（賽事勘誤、合作洽談都歡迎）</div></div></div></div>
+    <div class="sub">全台各地・官方 G 賽與店家自辦賽</div><div class="head-visitors" id="headVisitors" hidden>今日訪客 <b id="todayUv">–</b> 人・累計訪客 <b id="totalUv">–</b> 人</div></div><div class="menu-wrap"><button class="menu-btn" id="menuBtn" type="button" aria-label="選單" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="menu-pop" id="menuPop" hidden><a class="mi" href="https://tinyurl.com/beyblade-trade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>交易區（會員登入）</a><a class="mi" href="mailto:stobearorz@muse.ai?subject=%5B%E6%88%B0%E9%AC%A5%E9%99%80%E8%9E%BA%E8%B3%BD%E4%BA%8B%E7%AB%99%5D%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>聯絡信箱</a><button class="mi" id="miShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span id="miShareTx">分享本站</span></button><button class="mi" id="miInstall" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>加入主畫面</button><button class="mi" id="miUpdates" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>更新日誌</button><button class="mi" id="miAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>關於本站</button><div class="menu-about" id="menuAbout" hidden>作者 <b>瑞克</b>（嘉義戰鬥陀螺約戰群）製作與維護。賽事資料來源：各主辦單位公告、店家社群與 LINE 群組整理，即時更新。<br>聯絡信箱：stobearorz@muse.ai（賽事勘誤、合作洽談都歡迎）</div></div></div></div>
     <button class="upd-bar" id="updBar" type="button" aria-label="查看更新日誌" aria-expanded="false"><span class="upd-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>更新</span><span class="upd-view"><span class="upd-track" id="updTrack"></span></span></button>
     <div class="live-chip" id="liveChip" hidden><span class="live-dot" aria-hidden="true"></span><span>近 30 分鐘 <b id="liveCount">–</b> 人逛過本站</span></div>
   </header>
@@ -337,7 +338,6 @@ if ('serviceWorker' in navigator) {
   <footer>
     本專案由 瑞克（嘉義戰鬥陀螺約戰群）製作與維護<br>
     資料來源：各主辦單位公開公告，實際賽事資訊以主辦單位最新公告為準。
-    <div class="foot-visitors" id="footVisitors" hidden>今日訪客 <b id="todayUv">–</b> 人・累計訪客 <b id="totalUv">–</b> 人</div>
     <div class="foot-links"><button class="foot-link" id="privacyBtn" type="button" aria-expanded="false">隱私權說明</button></div>
     <div class="privacy-box" id="privacyBox" hidden>
       <b>隱私權說明</b>
@@ -897,6 +897,7 @@ function loadBattles(){
 }
 /* 更新日誌資料（新改版往最上面加一筆） */
 const UPDATES = [
+  { date: "2027/01/01", text: "訪客數改到頁首標題旁邊，看今日與累計更方便" },
   { date: "2027/01/01", text: "新增訪客數顯示：頁尾看得到今日與累計訪客" },
   { date: "2027/01/01", text: "上方統計數字改成翻頁動畫，數字更新時會翻給你看" },
   { date: "2027/01/01", text: "篩選大改版：左側固定「篩選」頁籤，滑到哪都能開篩選，還會顯示已套用幾項" },
@@ -996,7 +997,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { lo
       if (typeof t === "number" && typeof tot === "number" && t >= 0 && tot >= 0) {
         document.getElementById("todayUv").textContent = t.toLocaleString("zh-Hant-TW");
         document.getElementById("totalUv").textContent = Math.max(tot, t).toLocaleString("zh-Hant-TW");
-        document.getElementById("footVisitors").hidden = false;
+        document.getElementById("headVisitors").hidden = false;
       }
     }).catch(function(){});
   } catch(e) {}
