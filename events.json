@@ -3120,7 +3120,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-09T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 公開組",
+  "title": "88玩具｜G3 公開組",
   "venue": "88玩具"
  },
  {
@@ -3134,7 +3134,7 @@
   "format": "通常組",
   "grade": "G3",
   "id": 816,
-  "notes": "通常組限 6–12 歲",
+  "notes": null,
   "prizes": null,
   "registerUrl": null,
   "registration": "現場報名",
@@ -3142,7 +3142,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-09T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 通常組",
+  "title": "88玩具｜G3 通常組",
   "venue": "88玩具"
  },
  {
@@ -4880,7 +4880,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-15T20:00:00+08:00",
   "startsLabel": null,
-  "title": "友得玩玩具行｜戰鬥陀螺 G3 公開組",
+  "title": "友得玩玩具行｜G3 公開組",
   "venue": "友得玩玩具行"
  },
  {
@@ -5136,7 +5136,7 @@
   "format": "通常組",
   "grade": "G3",
   "id": 827,
-  "notes": "通常組限 6–12 歲",
+  "notes": null,
   "prizes": null,
   "registerUrl": null,
   "registration": "現場報名",
@@ -5144,7 +5144,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-16T14:00:00+08:00",
   "startsLabel": null,
-  "title": "友得玩玩具行｜戰鬥陀螺 G3 通常組",
+  "title": "友得玩玩具行｜G3 通常組",
   "venue": "友得玩玩具行"
  },
  {
@@ -8356,7 +8356,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-24T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 公開組",
+  "title": "88玩具｜G3 公開組",
   "venue": "88玩具"
  },
  {
@@ -8370,7 +8370,7 @@
   "format": "通常組",
   "grade": "G3",
   "id": 818,
-  "notes": "通常組限 6–12 歲",
+  "notes": null,
   "prizes": null,
   "registerUrl": null,
   "registration": "現場報名",
@@ -8378,7 +8378,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-24T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 通常組",
+  "title": "88玩具｜G3 通常組",
   "venue": "88玩具"
  },
  {
@@ -9350,11 +9350,11 @@
   "venue": "福盛泰玩具行"
  },
  {
-  "address": "嘉義市西區中正路433號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": "西區",
+  "district": null,
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -9368,7 +9368,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-01-30T14:00:00+08:00",
   "startsLabel": null,
-  "title": "興義發｜戰鬥陀螺 G3 公開組",
+  "title": "興義發｜G3 公開組",
   "venue": "興義發"
  },
  {
@@ -11898,7 +11898,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-12T20:00:00+08:00",
   "startsLabel": null,
-  "title": "友得玩玩具行｜戰鬥陀螺 G3 公開組",
+  "title": "友得玩玩具行｜G3 公開組",
   "venue": "友得玩玩具行"
  },
  {
@@ -12198,7 +12198,7 @@
   "format": "通常組",
   "grade": "G3",
   "id": 832,
-  "notes": "通常組限 6–12 歲",
+  "notes": null,
   "prizes": null,
   "registerUrl": null,
   "registration": "現場報名",
@@ -12206,7 +12206,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-13T14:00:00+08:00",
   "startsLabel": null,
-  "title": "友得玩玩具行｜戰鬥陀螺 G3 通常組",
+  "title": "友得玩玩具行｜G3 通常組",
   "venue": "友得玩玩具行"
  },
  {
@@ -14912,7 +14912,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-20T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 公開組",
+  "title": "88玩具｜G3 公開組",
   "venue": "88玩具"
  },
  {
@@ -14926,7 +14926,7 @@
   "format": "通常組",
   "grade": "G3",
   "id": 834,
-  "notes": "通常組限 6–12 歲",
+  "notes": null,
   "prizes": null,
   "registerUrl": null,
   "registration": "現場報名",
@@ -14934,7 +14934,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-20T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 通常組",
+  "title": "88玩具｜G3 通常組",
   "venue": "88玩具"
  },
  {
@@ -18058,7 +18058,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-28T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 公開組",
+  "title": "88玩具｜G3 公開組",
   "venue": "88玩具"
  },
  {
@@ -18072,7 +18072,7 @@
   "format": "通常組",
   "grade": "G3",
   "id": 823,
-  "notes": "通常組限 6–12 歲",
+  "notes": null,
   "prizes": null,
   "registerUrl": null,
   "registration": "現場報名",
@@ -18080,7 +18080,7 @@
   "sourceUrl": "https://beybladehub.app/events",
   "startsAt": "2027-02-28T15:30:00+08:00",
   "startsLabel": null,
-  "title": "88玩具｜戰鬥陀螺 G3 通常組",
+  "title": "88玩具｜G3 通常組",
   "venue": "88玩具"
  },
  {
