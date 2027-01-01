@@ -1,27 +1,5 @@
 [
  {
-  "address": "新竹市北區延平路三段683號",
-  "bracketUrl": null,
-  "capacity": 32,
-  "city": "新竹市",
-  "district": "北區",
-  "endsAt": null,
-  "fee": "250 元",
-  "format": null,
-  "grade": "自辦賽",
-  "id": 716,
-  "notes": "報到 11:30–11:50，24 人開賽。禁用美版，採官方 G3 賽事規則，每位選手準備 3 顆陀螺。停車：富美宮停車場。當日另有加賽。",
-  "prizes": "冠軍：新品抽包 BX55 ×2＋客製化獎狀；亞軍：新品抽包 BX55 ×2＋客製化獎狀；季軍：新品抽包 BX55 ×2＋客製化獎狀",
-  "registerUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeCMCw3pFeLBPcSuPQ06s93NYwRvFfED8MI66C13cBxr5QajA/viewform",
-  "registration": "線上表單報名",
-  "source": "facebook",
-  "sourceUrl": "https://www.facebook.com/groups/142568699573430/permalink/2681711375659137/",
-  "startsAt": "2027-01-01T12:00:00+08:00",
-  "startsLabel": null,
-  "title": "王者全開21 不限年齡女子及14以下兒童組",
-  "venue": "683娃娃機"
- },
- {
   "address": "花蓮市和平路589巷2號",
   "bracketUrl": null,
   "capacity": 16,
@@ -154,6 +132,28 @@
   "venue": "潮玩王朝 TOYDYNASTY"
  },
  {
+  "address": null,
+  "bracketUrl": null,
+  "capacity": null,
+  "city": "臺中市",
+  "district": null,
+  "endsAt": null,
+  "fee": "200元",
+  "format": null,
+  "grade": "自辦賽",
+  "id": 863,
+  "notes": "報名方式：至 LINE 社群記事本連結報名。",
+  "prizes": "第一名優先選擇，依人數解鎖：滿16人開放 CX-20、BX-54；滿32人開放 BX-53；滿48人開放 紅空力天馬＋抽出兩顆巨神",
+  "registerUrl": null,
+  "registration": "LINE社群記事本報名",
+  "source": "other",
+  "sourceUrl": "https://facebook.com/groups/2374858299589175/permalink/2504920959916241/",
+  "startsAt": "2027-01-01T18:30:00+08:00",
+  "startsLabel": null,
+  "title": "年華盃",
+  "venue": "台中溫刀鐵道"
+ },
+ {
   "address": "新北市板橋區民生路三段147號",
   "bracketUrl": null,
   "capacity": 32,
@@ -176,26 +176,26 @@
   "venue": "小楊陀"
  },
  {
-  "address": "嘉義市西區姜文鎮安宮對面倉庫",
+  "address": "新北市汐止區福德一路210號2樓",
   "bracketUrl": null,
-  "capacity": 48,
-  "city": "嘉義市",
-  "district": "西區",
+  "capacity": null,
+  "city": "新北市",
+  "district": "汐止區",
   "endsAt": null,
-  "fee": "200元",
+  "fee": "300元",
   "format": null,
   "grade": "自辦賽",
-  "id": 857,
-  "notes": "16人即開賽。報到時間 20:30。禁用 MT軸、MN軸、RA軸。",
-  "prizes": "冠軍：BX-53極限衝擊對戰組；亞軍：CX-00紅戰神伏特；依現場實際報到人數新增季軍、殿軍獎品",
-  "registerUrl": null,
-  "registration": "線上接龍報名",
+  "id": 862,
+  "notes": "20:00 開始報到，8人開賽。全年齡皆可參加。僅限官方認定的攻擊型軸心，禁止持久軸、防禦軸、平衡軸。參照官方 G3 規則，每場採 4 分制，現場開兩盤；台版、日版、美版皆可，僅限正版陀螺。如有異議請於 5 秒內提出。",
+  "prizes": "冠軍：UX-00 榮耀藍女武神 LF（藍色金屬塗層版）；前四名皆有獎狀；後續依實際參賽人數追加獎品",
+  "registerUrl": "https://34-83-232-88.sslip.io/2c2k",
+  "registration": "線上報名",
   "source": "other",
-  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
-  "startsAt": "2027-01-01T21:00:00+08:00",
-  "startsLabel": "報到 20:30，開賽 21:00",
-  "title": "興達姜文陀螺盃 第一場",
-  "venue": "姜文鎮安宮對面倉庫"
+  "sourceUrl": "https://facebook.com/groups/142568699573430/permalink/2684155755414699/",
+  "startsAt": "2027-01-01T20:30:00+08:00",
+  "startsLabel": null,
+  "title": "2C2K 元旦突發攻擊賽",
+  "venue": "2C2K"
  },
  {
   "address": null,
@@ -218,28 +218,6 @@
   "startsLabel": "報到 20:30，開賽 21:00",
   "title": "興達姜文陀螺盃｜新年第一戰（第一場）",
   "venue": "嘉義市西區姜文鎮安宮對面倉庫"
- },
- {
-  "address": "嘉義市西區姜文鎮安宮對面倉庫",
-  "bracketUrl": null,
-  "capacity": 48,
-  "city": "嘉義市",
-  "district": "西區",
-  "endsAt": null,
-  "fee": "150元",
-  "format": null,
-  "grade": "自辦賽",
-  "id": 858,
-  "notes": "16人即開賽。報到時間 22:00。禁用 MT軸、MN軸、RA軸。",
-  "prizes": "冠軍：BX-53極限衝擊對戰組；依現場實際報到人數新增亞軍、季軍獎品",
-  "registerUrl": null,
-  "registration": "線上接龍報名",
-  "source": "other",
-  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
-  "startsAt": "2027-01-01T22:10:00+08:00",
-  "startsLabel": "報到 22:00，開賽 22:10",
-  "title": "興達姜文陀螺盃 第二場",
-  "venue": "姜文鎮安宮對面倉庫"
  },
  {
   "address": null,
@@ -283,7 +261,7 @@
   "startsAt": "2027-01-01T22:10:00+08:00",
   "startsLabel": "報到 21:20，報到截止 22:00，開賽 22:10",
   "title": "新生夜光盃｜新年新希望 我要成為陀螺王",
-  "venue": "新生夜光盃"
+  "venue": "嘉義市新生路642號"
  },
  {
   "address": null,
@@ -1396,7 +1374,7 @@
   "format": null,
   "grade": "店家自辦",
   "id": 2,
-  "notes": "報到14:00–14:40，15:00開賽；招募目標48人、上限64人 報到 14:00～14:40，須於 14:40 前完成報到、繳費及抽籤，逾時名額開放候補遞補；",
+  "notes": "報到14:00–14:40，15:00開賽；招募目標48人、上限64人 報到 14:00～14:40，須於 14:40 前完成報到、繳費及抽籤，逾時名額開放候補遞補； 招募目標48人、上限64人，須於14:40前完成報到、繳費及抽籤，逾時名額開放候補遞補",
   "prizes": "UX-00 榮耀女武神 LF、UX-00 武士星劍 5-60K、CX-20-03 魔導神杖 8-80B、CX-00 雄鹿鹿角 B2-60D（四強獎品池，依名次依序選）",
   "registerUrl": "https://forms.gle/oWZBCuoAcTUaCHdNA",
   "registration": "線上報名表＋LINE社群留言＋私訊",
@@ -4818,7 +4796,7 @@
   "venue": "鳳山"
  },
  {
-  "address": "嘉義市西區健康十街297號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -5104,7 +5082,7 @@
   "venue": "友得玩玩具行"
  },
  {
-  "address": "嘉義市西區健康十街297號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -9328,11 +9306,11 @@
   "venue": "福盛泰玩具行"
  },
  {
-  "address": "嘉義市西區中正路433號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": "西區",
+  "district": null,
   "endsAt": null,
   "fee": null,
   "format": "公開組",
@@ -11814,7 +11792,7 @@
   "venue": "鳳山"
  },
  {
-  "address": "嘉義市西區健康十街297號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -12144,7 +12122,7 @@
   "venue": "友得玩玩具行"
  },
  {
-  "address": "嘉義市西區健康十街297號",
+  "address": null,
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
