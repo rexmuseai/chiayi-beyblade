@@ -1,27 +1,5 @@
 [
  {
-  "address": "桃園市中壢區龍和一街244號",
-  "bracketUrl": null,
-  "capacity": 32,
-  "city": "桃園市",
-  "district": "中壢區",
-  "endsAt": null,
-  "fee": "300 元／人（現場繳費）",
-  "format": null,
-  "grade": "自辦賽",
-  "id": 548,
-  "notes": "六歲以上可報名，32人開賽、備取8人。每位選手需準備3顆陀螺且零件不可重複；僅限正版X世代零件。",
-  "prizes": "CX-20鳳凰原力改造組、UX-11衝擊龍神、BX-54凱旋極神（第一名先選）",
-  "registerUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdA1J_9prM_z8RL52p0MdWNQyCMaXkXtT8RWHI3nsXrWz028g/viewform?usp=dialog",
-  "registration": "線上表單報名",
-  "source": "other",
-  "sourceUrl": "https://facebook.com/groups/142568699573430/permalink/2681749812321960/",
-  "startsAt": "2027-01-01T15:00:00+08:00",
-  "startsLabel": "活動開始前1小時抵達報到",
-  "title": "手搖癮｜新年第一盃",
-  "venue": "手搖癮coffee spa館"
- },
- {
   "address": "台中市西區精忠街18號",
   "bracketUrl": null,
   "capacity": 32,
@@ -110,7 +88,7 @@
   "venue": "2C2K"
  },
  {
-  "address": null,
+  "address": "嘉義市西區姜文鎮安宮對面倉庫",
   "bracketUrl": null,
   "capacity": 48,
   "city": "嘉義市",
@@ -120,7 +98,7 @@
   "format": null,
   "grade": "自辦賽",
   "id": 31,
-  "notes": "新年第一戰「元旦打53 冠軍堆成山」；禁用 MT軸、MN軸、RA軸；16 人即開賽、48 人為上限；報到時間 20:30、開賽時間 21:00。 20:30 報到；16 人即開賽；依現場報到人數新增季軍殿軍獎品 依現場實際報到人數新增季軍、殿軍獎品",
+  "notes": "新年第一戰「元旦打53 冠軍堆成山」；禁用 MT軸、MN軸、RA軸；16 人即開賽、48 人為上限；報到時間 20:30、開賽時間 21:00。 20:30 報到；16 人即開賽；依現場報到人數新增季軍殿軍獎品 依現場實際報到人數新增季軍、殿軍獎品 線上接龍報名。",
   "prizes": "冠軍：BX-53極限衝擊對戰組；亞軍：CX-00紅戰神伏特（依現場實際報到人數新增季軍、殿軍獎品）",
   "registerUrl": null,
   "registration": "記事本留言報名（公告稱明天開放）",
@@ -154,7 +132,7 @@
   "venue": "330x"
  },
  {
-  "address": null,
+  "address": "嘉義市西區姜文鎮安宮對面倉庫",
   "bracketUrl": null,
   "capacity": 48,
   "city": "嘉義市",
@@ -164,7 +142,7 @@
   "format": null,
   "grade": "自辦賽",
   "id": 32,
-  "notes": "本場為加賽；禁用 MT軸、MN軸、RA軸；16 人即開賽、48 人為上限；報到時間 22:00、開賽時間 22:10。本場為加賽，有固定時間：報到 22:00、開賽 22:10，地點同第一場。本場為加賽，有固定時間：報到 22:00、開賽 22:10。 22:00 報到；16 人即開賽； 依現場實際報到人數新增亞軍、季軍獎品",
+  "notes": "本場為加賽；禁用 MT軸、MN軸、RA軸；16 人即開賽、48 人為上限；報到時間 22:00、開賽時間 22:10。本場為加賽，有固定時間：報到 22:00、開賽 22:10，地點同第一場。本場為加賽，有固定時間：報到 22:00、開賽 22:10。 22:00 報到；16 人即開賽； 依現場實際報到人數新增亞軍、季軍獎品 線上接龍報名。",
   "prizes": "冠軍：BX-53極限衝擊對戰組（依現場實際報到人數新增亞軍、季軍獎品）",
   "registerUrl": null,
   "registration": "記事本留言報名（公告稱明天開放）",
