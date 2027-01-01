@@ -1,27 +1,5 @@
 [
  {
-  "address": null,
-  "bracketUrl": null,
-  "capacity": null,
-  "city": "臺中市",
-  "district": null,
-  "endsAt": null,
-  "fee": "200元",
-  "format": null,
-  "grade": "自辦賽",
-  "id": 863,
-  "notes": "報名方式：至 LINE 社群記事本連結報名。",
-  "prizes": "第一名優先選擇，依人數解鎖：滿16人開放 CX-20、BX-54；滿32人開放 BX-53；滿48人開放 紅空力天馬＋抽出兩顆巨神",
-  "registerUrl": null,
-  "registration": "LINE社群記事本報名",
-  "source": "other",
-  "sourceUrl": "https://facebook.com/groups/2374858299589175/permalink/2504920959916241/",
-  "startsAt": "2027-01-01T18:30:00+08:00",
-  "startsLabel": null,
-  "title": "年華盃",
-  "venue": "台中溫刀鐵道"
- },
- {
   "address": "新北市板橋區民生路三段147號",
   "bracketUrl": null,
   "capacity": 32,
