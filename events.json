@@ -4796,7 +4796,7 @@
   "venue": "友得玩玩具行"
  },
  {
-  "address": null,
+  "address": "嘉義市西區健康十街297號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -5060,7 +5060,7 @@
   "venue": "友得玩玩具行"
  },
  {
-  "address": null,
+  "address": "嘉義市西區健康十街297號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
@@ -7326,11 +7326,11 @@
   "venue": "老虎歡樂世界中原店"
  },
  {
-  "address": null,
+  "address": "嘉義市西區中正路433號",
   "bracketUrl": null,
   "capacity": null,
   "city": "嘉義市",
-  "district": null,
+  "district": "西區",
   "endsAt": null,
   "fee": null,
   "format": "公開組",
