@@ -330,6 +330,28 @@
   "venue": "嘉義市西區姜文鎮安宮對面倉庫"
  },
  {
+  "address": "嘉義市文化路17-20號",
+  "bracketUrl": null,
+  "capacity": 48,
+  "city": "嘉義市",
+  "district": "西區",
+  "endsAt": null,
+  "fee": "200 元",
+  "format": null,
+  "grade": "自辦賽",
+  "id": 978,
+  "notes": "人數未滿開放購買第二條命，第二條命 200 元。",
+  "prizes": "第 1 名 CX-20 客製組＋UX-00 榮耀武神 LF；第 2、3 名獎品依人數決定",
+  "registerUrl": null,
+  "registration": "現場報名（20:30–20:50）",
+  "source": "other",
+  "sourceUrl": "https://line.me/R/ti/p/@394wdutr",
+  "startsAt": "2027-01-02T21:00:00+08:00",
+  "startsLabel": "20:30–20:50 報名，21:00 比賽開始",
+  "title": "48人鳳凰武神盃（第二場）",
+  "venue": "POPO 收藏格子舖"
+ },
+ {
   "address": "雲林縣斗六市愛國街2-3號（音樂星隔壁娃娃機）",
   "bracketUrl": null,
   "capacity": 32,
