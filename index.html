@@ -149,6 +149,9 @@ if ('serviceWorker' in navigator) {
   .dpick-lab{font-size:12.5px; font-weight:900; letter-spacing:.06em; color:#8a94a1; white-space:nowrap;}
   .dpick{flex:1; min-width:0; background:#edf1f5; border:none; padding:7px 10px; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink); clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .dpick.on{background:var(--dark); color:var(--lime); color-scheme:dark;}
+  .kw-input{width:100%; box-sizing:border-box; background:#edf1f5; border:none; padding:10px 12px; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%); -webkit-appearance:none; appearance:none; border-radius:0;}
+  .kw-input::placeholder{color:#8a94a1; font-weight:700;}
+  .kw-input:focus{outline:2px solid var(--green-chip); outline-offset:-2px;}
   .fbtn{background:#edf1f5; color:var(--ink); border:none; padding:6px 10px; font-family:Archivo,"Noto Sans TC",sans-serif; font-style:italic; font-size:13.5px; font-weight:900; cursor:pointer; white-space:nowrap; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
   .fbtn.on-grade{background:var(--dark); color:#fff; border-color:var(--dark);}
   .fbtn.on-city{background:var(--green-chip); color:#fff; border-color:var(--green-chip);}
@@ -354,6 +357,7 @@ if ('serviceWorker' in navigator) {
 <aside class="fdrawer" id="filterDrawer" aria-label="篩選面板" aria-hidden="true">
   <div class="fd-head"><span class="fd-title">篩選</span><button class="fd-close" id="fdClose" type="button" aria-label="關閉篩選面板">✕</button></div>
   <div class="filters" id="filterPanel">
+    <div class="fgroup"><div class="flabel">關鍵字</div><input type="search" id="kwInput" class="kw-input" placeholder="搜尋店名、賽事名稱、地點…" autocomplete="off"></div>
     <div class="fgroup"><div class="flabel">日期</div><div class="frow" id="dateFilters"></div><div class="dpick-row"><span class="dpick-lab">或選一天</span><input type="date" id="datePick" class="dpick"></div></div>
     <div class="fgroup"><div class="flabel">等級</div><div class="frow" id="gradeFilters"></div></div>
     <div class="fgroup"><div class="flabel">縣市</div><div class="frow" id="cityFilters"></div></div>
@@ -445,7 +449,9 @@ let currentNext = null;
 let lastFullRender = 0;
 let listLimit = 60;
 let gradeFilter = "全部";
-let cityFilter = "全部";
+let cityFilter = new Set();
+let keywordFilter = "";
+function normCity(s){ return (s || "").replace(/臺/g, "台"); }
 
 const SOURCE_LABELS = {
   beybladeai: "beybladeai",
@@ -502,7 +508,7 @@ function nextBattle(now, pool){
 }
 
 function filtersActive(){
-  return !!(pickedDate || dateFilter !== "全部" || gradeFilter !== "全部" || cityFilter !== "全部");
+  return !!(pickedDate || dateFilter !== "全部" || gradeFilter !== "全部" || cityFilter.size > 0 || keywordFilter);
 }
 
 function filteredEvents(now){
@@ -510,7 +516,12 @@ function filteredEvents(now){
   if (pickedDate) vis = vis.filter(e => taipeiDateKey(new Date(e.startsAt)) === pickedDate);
   else if (dateFilter !== "全部") vis = vis.filter(e => matchDate(e, now));
   if (gradeFilter !== "全部") vis = vis.filter(e => gradeCat(e.grade) === gradeFilter);
-  if (cityFilter !== "全部") vis = vis.filter(e => e.city === cityFilter);
+  if (cityFilter.size > 0) vis = vis.filter(e => cityFilter.has(normCity(e.city)));
+  if (keywordFilter){
+    const kw = keywordFilter.toLowerCase();
+    vis = vis.filter(e => [e.title, e.venue, e.address, e.city, e.district, e.notes, e.prizes, gradeCat(e.grade)]
+      .filter(Boolean).join(" ").toLowerCase().includes(kw));
+  }
   return vis;
 }
 
@@ -773,11 +784,13 @@ function buildFilters(){
     {label:"G1", value:"G1"},
     {label:"店家自辦", value:"自辦賽"}
   ];
-  const geoOrder = ["嘉義市","嘉義縣","臺北市","台北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","臺中市","台中市","彰化縣","南投縣","雲林縣","臺南市","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","臺東縣","台東縣","澎湖縣","金門縣","連江縣"];
+  const geoOrder = ["嘉義市","嘉義縣","台北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","台中市","彰化縣","南投縣","雲林縣","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"];
   const presentCities = [];
-  EVENTS.forEach(e => { if (e.city && !presentCities.includes(e.city)) presentCities.push(e.city); });
+  EVENTS.forEach(e => { const nc = normCity(e.city); if (nc && !presentCities.includes(nc)) presentCities.push(nc); });
   const cityOrder = geoOrder.filter(c => presentCities.includes(c)).concat(presentCities.filter(c => !geoOrder.includes(c)));
   const cities = ["全部"].concat(cityOrder);
+  const kwEl = document.getElementById("kwInput");
+  if (kwEl && document.activeElement !== kwEl && kwEl.value !== keywordFilter) kwEl.value = keywordFilter;
   const g = document.getElementById("gradeFilters");
   g.innerHTML = "";
   grades.forEach(o => {
@@ -791,12 +804,17 @@ function buildFilters(){
   c.innerHTML = "";
   cities.forEach(v => {
     const b = document.createElement("button");
-    b.className = "fbtn" + (v === cityFilter ? " on-city" : "");
+    b.className = "fbtn" + ((v === "全部" ? cityFilter.size === 0 : cityFilter.has(v)) ? " on-city" : "");
     b.textContent = v;
-    b.onclick = () => { cityFilter = v; listLimit = 60; buildFilters(); fullRender(new Date()); };
+    b.onclick = () => {
+      if (v === "全部") cityFilter.clear();
+      else if (cityFilter.has(v)) cityFilter.delete(v);
+      else cityFilter.add(v);
+      listLimit = 60; buildFilters(); fullRender(new Date());
+    };
     c.appendChild(b);
   });
-  const activeFilters = (dateFilter !== "全部" || pickedDate ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter !== "全部" ? 1 : 0);
+  const activeFilters = (dateFilter !== "全部" || pickedDate ? 1 : 0) + (gradeFilter !== "全部" ? 1 : 0) + (cityFilter.size > 0 ? 1 : 0) + (keywordFilter ? 1 : 0);
   const ftBadge = document.getElementById("ftBadge");
   ftBadge.hidden = activeFilters === 0;
   ftBadge.textContent = activeFilters;
@@ -819,9 +837,13 @@ document.getElementById("fdDone").onclick = () => setFilterDrawer(false);
 fdScrimEl.onclick = () => setFilterDrawer(false);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setFilterDrawer(false); });
 document.getElementById("filterClear").onclick = () => {
-  dateFilter = "全部"; pickedDate = ""; gradeFilter = "全部"; cityFilter = "全部";
+  dateFilter = "全部"; pickedDate = ""; gradeFilter = "全部"; cityFilter = new Set(); keywordFilter = "";
   listLimit = 60; buildFilters(); fullRender(new Date());
 };
+document.getElementById("kwInput").addEventListener("input", (e) => {
+  keywordFilter = e.target.value.trim();
+  listLimit = 60; buildFilters(); fullRender(new Date());
+});
 document.getElementById("moreBtn").onclick = () => { listLimit += 60; renderList(new Date()); };
 
 function fullRender(now){
@@ -897,6 +919,7 @@ function loadBattles(){
 }
 /* 更新日誌資料（新改版往最上面加一筆） */
 const UPDATES = [
+  { date: "2027/01/02", text: "篩選升級：縣市可以複選了，還多了關鍵字搜尋，輸入店名或賽事名稱就能找" },
   { date: "2027/01/01", text: "訪客數改到頁首標題旁邊，看今日與累計更方便" },
   { date: "2027/01/01", text: "新增訪客數顯示：頁尾看得到今日與累計訪客" },
   { date: "2027/01/01", text: "上方統計數字改成翻頁動畫，數字更新時會翻給你看" },
