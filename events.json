@@ -9526,6 +9526,28 @@
   "venue": "扭蛋將軍X轉蛋概念館"
  },
  {
+  "address": "台中市豐原區圓環北路一段60號4樓",
+  "bracketUrl": null,
+  "capacity": 32,
+  "city": "台中市",
+  "district": "豐原區",
+  "endsAt": null,
+  "fee": "250 元／人",
+  "format": null,
+  "grade": "自辦賽",
+  "id": 1031,
+  "notes": "限額 32 人，額滿截止。",
+  "prizes": "前三名獎品自選；32 人額滿再加碼抽隨機陀螺",
+  "registerUrl": null,
+  "registration": "掃描公告 QR Code 報名",
+  "source": "other",
+  "sourceUrl": "https://www.threads.com/@boom__0922/post/DhsQy7_Ek5E",
+  "startsAt": "2027-01-30T14:00:00+08:00",
+  "startsLabel": "13:00 報到，14:00 開賽",
+  "title": "新星盃｜陀螺競技大賽",
+  "venue": "台中市豐原區圓環北路一段60號4樓"
+ },
+ {
   "address": "新竹市西大路323號6樓",
   "bracketUrl": null,
   "capacity": 48,
